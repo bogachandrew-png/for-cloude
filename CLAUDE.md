@@ -17,7 +17,8 @@ This is an AI-powered website-cloning template. The Next.js + shadcn/ui + Tailwi
 │   │   └── globals.css       # Tailwind v4 import + all CSS custom property tokens
 │   ├── components/
 │   │   └── ui/
-│   │       └── button.tsx    # shadcn/ui Button (CVA variants, @base-ui/react primitives)
+│   │       ├── button.tsx    # shadcn/ui Button (CVA variants, @base-ui/react primitives)
+│   │       └── icons.tsx     # Extracted SVG icons as React components (created during clone)
 │   ├── lib/
 │   │   └── utils.ts          # cn() — clsx + tailwind-merge
 │   ├── hooks/                # Custom React hooks (empty, add here)
@@ -28,6 +29,7 @@ This is an AI-powered website-cloning template. The Next.js + shadcn/ui + Tailwi
 │   └── seo/                  # Favicons, OG images, webmanifest
 ├── docs/
 │   ├── research/             # Inspection output: design tokens, component inventory, etc.
+│   │   └── INSPECTION_GUIDE.md  # How to reverse-engineer any website (read before cloning)
 │   └── design-references/    # Screenshots and visual references
 ├── scripts/
 │   ├── sync-agent-rules.sh   # Propagates AGENTS.md → .clinerules, copilot-instructions, etc.
@@ -35,8 +37,14 @@ This is an AI-powered website-cloning template. The Next.js + shadcn/ui + Tailwi
 ├── .claude/
 │   └── skills/clone-website/
 │       └── SKILL.md          # Canonical clone-website skill definition (source of truth)
-└── .github/
-    └── workflows/ci.yml      # CI: lint + typecheck + build on push/PR to master
+├── .github/
+│   ├── workflows/ci.yml      # CI: lint + typecheck + build on push/PR to master
+│   ├── copilot-instructions.md  # Auto-generated from AGENTS.md (do not edit manually)
+│   └── skills/clone-website/ # Auto-generated from .claude/skills/clone-website/SKILL.md
+├── Dockerfile                # Production image (output: standalone)
+├── Dockerfile.dev            # Development image with hot reload
+├── components.json           # shadcn/ui configuration
+└── .nvmrc                    # Pins Node.js to v24
 ```
 
 ## Tech Stack — Important Details
@@ -115,3 +123,41 @@ GitHub Actions workflow at `.github/workflows/ci.yml`:
 - **Triggers**: push to `master`, PR targeting `master`
 - **Steps**: checkout → Node 24 setup → `npm ci` → lint → typecheck → build
 - **Timeout**: 15 minutes
+
+## Docker Support
+
+```bash
+# Production image (uses Next.js standalone output)
+docker build -t ai-clone .
+
+# Development image with hot reload
+docker build -f Dockerfile.dev -t ai-clone-dev .
+docker run -p 3000:3000 -v $(pwd)/src:/app/src ai-clone-dev
+```
+
+`next.config.ts` sets `output: "standalone"` — the production image copies only `.next/standalone` and static files; no full `node_modules` needed at runtime.
+
+## The `/clone-website` Skill
+
+Running `/clone-website <url>` triggers a 5-phase pipeline defined in `.claude/skills/clone-website/SKILL.md`:
+
+| Phase | What happens |
+|-------|-------------|
+| 1. Reconnaissance | Screenshots (desktop/mobile), extract global tokens, sweep all interactions |
+| 2. Foundation Build | Update `globals.css` tokens, TypeScript types, extract SVGs to `icons.tsx`, download assets |
+| 3. Component Spec & Dispatch | Write per-component spec files, dispatch parallel builder agents in worktrees |
+| 4. Page Assembly | Wire components together, implement page-level behaviors, verify `npm run build` passes |
+| 5. Visual QA Diff | Side-by-side screenshots, fix discrepancies |
+
+Read `docs/research/INSPECTION_GUIDE.md` before inspecting a target site — it lists every design token, component state, and layout detail to capture.
+
+## Platform Ecosystem
+
+This repo ships agent configuration for 13+ tools, all auto-generated from two source-of-truth files:
+
+| Source of truth | Sync command | Generates |
+|----------------|--------------|-----------|
+| `AGENTS.md` | `bash scripts/sync-agent-rules.sh` | `.clinerules`, `.github/copilot-instructions.md`, `.continue/rules/project.md`, `.amazonq/rules/project.md` |
+| `.claude/skills/clone-website/SKILL.md` | `node scripts/sync-skills.mjs` | Cursor, Windsurf, Gemini CLI, OpenCode, Augment, Continue, Amazon Q, Codex, GitHub Copilot skill files |
+
+**Never edit platform-specific files directly** — always edit the source and run the sync script.
