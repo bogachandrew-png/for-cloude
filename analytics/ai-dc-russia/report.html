@@ -1,0 +1,1052 @@
+<title>Контейнерные ИИ-ЦОД в России</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --ground:#f6f6f3; --panel:#fdfdfc; --panel-2:#f1f1ec;
+  --ink:#111418; --ink-2:#4e535a; --muted:#878c92;
+  --hair:#e3e3de; --hair-2:#d2d2cb; --rule:#1d3557;
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a;
+  --good:#0ca30c; --warn:#fab219; --serious:#ec835a; --crit:#d03b3b;
+  --surface:#fdfdfc; --mid:#f0efec;
+  --b1:#cde2fb;--b2:#9ec5f4;--b3:#5598e7;--b4:#2a78d6;--b5:#1c5cab;--b6:#0d366b;
+  --r1:#fbdcdc;--r2:#f3b4b4;--r3:#e78383;--r4:#d03b3b;--r5:#a82f2f;--r6:#7d2121;
+  --sh:0 1px 2px rgba(17,20,24,.05), 0 1px 1px rgba(17,20,24,.03);
+  --fs:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --fc:"IBM Plex Sans Condensed","IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --fm:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark;
+  --ground:#0e0f11; --panel:#16181b; --panel-2:#1c1f22;
+  --ink:#f0f0ec; --ink-2:#b4b8bd; --muted:#83878c;
+  --hair:#282a2e; --hair-2:#34373c; --rule:#7ea8d8;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70;
+  --surface:#16181b; --mid:#383835;
+  --b1:#0d366b;--b2:#184f95;--b3:#256abf;--b4:#3987e5;--b5:#6da7ec;--b6:#9ec5f4;
+  --r1:#5c1818;--r2:#7d2121;--r3:#a82f2f;--r4:#d03b3b;--r5:#e06a6a;--r6:#ee9d9d;
+  --sh:0 1px 2px rgba(0,0,0,.4);
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ground:#0e0f11; --panel:#16181b; --panel-2:#1c1f22;
+  --ink:#f0f0ec; --ink-2:#b4b8bd; --muted:#83878c;
+  --hair:#282a2e; --hair-2:#34373c; --rule:#7ea8d8;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70;
+  --surface:#16181b; --mid:#383835;
+  --b1:#0d366b;--b2:#184f95;--b3:#256abf;--b4:#3987e5;--b5:#6da7ec;--b6:#9ec5f4;
+  --r1:#5c1818;--r2:#7d2121;--r3:#a82f2f;--r4:#d03b3b;--r5:#e06a6a;--r6:#ee9d9d;
+  --sh:0 1px 2px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 16px/1.62 var(--fs);
+     -webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:20px;padding-block:0 72px}
+.col{max-width:70ch}
+h1,h2,h3,h4{font-family:var(--fc);text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,5.4vw,46px);font-weight:700;line-height:1.08;letter-spacing:-.015em}
+h2{font-size:clamp(21px,3vw,27px);font-weight:600;line-height:1.2;letter-spacing:-.01em}
+h3{font-size:18px;font-weight:600;line-height:1.3;margin-bottom:6px}
+h4{font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2)}
+p{margin:0 0 14px}
+a{color:var(--rule)}
+strong{font-weight:600}
+.mono{font-family:var(--fm);font-variant-numeric:tabular-nums}
+
+/* header */
+header.top{border-bottom:1px solid var(--hair);background:var(--panel);
+  margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50% + 20px);padding-block:42px 34px}
+.eyebrow{font-family:var(--fm);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.eyebrow span{white-space:nowrap}
+.dot{width:3px;height:3px;border-radius:50%;background:var(--hair-2);flex:none}
+.lede{font-size:18px;line-height:1.55;color:var(--ink-2);max-width:66ch;margin-top:18px}
+
+/* sections */
+section{margin-top:56px;scroll-margin-top:16px}
+.snum{font-family:var(--fm);font-size:12px;font-weight:500;color:var(--rule);
+  letter-spacing:.1em;display:block;margin-bottom:7px}
+section>p,section>.col>p,section>ul,section>ol{max-width:70ch}
+ul,ol{margin:0 0 14px;padding-left:20px;max-width:70ch}
+li{margin-bottom:7px}
+li::marker{color:var(--muted)}
+
+/* verdict */
+.verdict{background:var(--panel);border:1px solid var(--hair);border-left:3px solid var(--rule);
+  border-radius:3px;padding:22px 24px;margin-top:30px;box-shadow:var(--sh)}
+.verdict h4{margin-bottom:12px;color:var(--rule)}
+.verdict p:last-child{margin-bottom:0}
+
+/* callouts */
+.flag{border:1px solid var(--hair);border-left:3px solid var(--crit);background:var(--panel);
+  border-radius:3px;padding:18px 20px;margin:20px 0;max-width:74ch}
+.flag.warn{border-left-color:var(--warn)}
+.flag.ok{border-left-color:var(--good)}
+.flag h4{display:flex;align-items:center;gap:8px;margin-bottom:9px;color:var(--ink)}
+.flag p:last-child{margin-bottom:0}
+.badge{font-family:var(--fm);font-size:10.5px;font-weight:600;letter-spacing:.07em;
+  text-transform:uppercase;padding:2.5px 7px;border-radius:3px;white-space:nowrap}
+.b-crit{background:var(--crit);color:#fff}
+.b-warn{background:var(--warn);color:#2a1f00}
+.b-good{background:var(--good);color:#fff}
+.b-neut{background:var(--panel-2);color:var(--ink-2);border:1px solid var(--hair)}
+
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:1px;
+  background:var(--hair);border:1px solid var(--hair);border-radius:3px;margin:26px 0;overflow:hidden}
+.kpi{background:var(--panel);padding:16px 17px}
+.kpi .k-l{font-size:12.5px;color:var(--ink-2);line-height:1.35;margin-bottom:9px;min-height:34px}
+.kpi .k-v{font-family:var(--fc);font-size:29px;font-weight:600;line-height:1;letter-spacing:-.01em}
+.kpi .k-s{font-family:var(--fm);font-size:11px;color:var(--muted);margin-top:6px}
+
+/* figure */
+figure{margin:28px 0;background:var(--panel);border:1px solid var(--hair);border-radius:3px;
+  padding:20px 20px 16px;box-shadow:var(--sh)}
+figcaption{font-size:13px;color:var(--ink-2);line-height:1.5;margin-top:12px;
+  padding-top:12px;border-top:1px solid var(--hair)}
+figcaption b{font-weight:600;color:var(--ink)}
+.f-head{margin-bottom:16px}
+.f-head h3{margin-bottom:4px}
+.f-head .sub{font-size:13px;color:var(--muted)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 14px;font-size:12.5px;color:var(--ink-2)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;
+  vertical-align:-1px;flex:none}
+.legend span{display:inline-flex;align-items:center;white-space:nowrap}
+.svgbox{width:100%;overflow-x:auto}
+svg{display:block;max-width:100%;height:auto}
+.axis{font-family:var(--fm);font-size:11px;fill:var(--muted)}
+.dlabel{font-family:var(--fm);font-size:11.5px;font-weight:500;fill:var(--ink)}
+.catlabel{font-family:var(--fs);font-size:12.5px;fill:var(--ink-2)}
+
+/* tables */
+.tbl{overflow-x:auto;margin:22px 0;border:1px solid var(--hair);border-radius:3px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:520px}
+th,td{text-align:left;padding:9px 13px;border-bottom:1px solid var(--hair);vertical-align:top}
+thead th{font-family:var(--fc);font-weight:600;font-size:12.5px;color:var(--ink-2);
+  background:var(--panel-2);white-space:nowrap;position:sticky;top:0}
+tbody tr:last-child td{border-bottom:none}
+td.num,th.num{text-align:right;font-family:var(--fm);font-variant-numeric:tabular-nums;white-space:nowrap}
+caption{caption-side:top;text-align:left;padding:12px 13px 10px;font-size:13px;color:var(--ink-2);
+  border-bottom:1px solid var(--hair);background:var(--panel)}
+caption b{color:var(--ink);font-weight:600;font-family:var(--fc);font-size:15px;display:block;margin-bottom:3px}
+
+/* toggle table view */
+details.tv{margin-top:12px}
+details.tv summary{font-family:var(--fm);font-size:11.5px;color:var(--muted);cursor:pointer;
+  list-style:none;display:inline-flex;align-items:center;gap:6px;padding:3px 0}
+details.tv summary::-webkit-details-marker{display:none}
+details.tv summary::before{content:"▸";font-size:9px;transition:transform .15s}
+details.tv[open] summary::before{transform:rotate(90deg)}
+details.tv summary:hover{color:var(--ink-2)}
+details.tv .tbl{margin:10px 0 0}
+details.tv table{min-width:0;font-size:12.5px}
+
+/* heatmap */
+.hm{border-collapse:separate;border-spacing:2px;min-width:440px}
+.hm th{background:none;position:static;padding:5px 7px;font-family:var(--fm);font-size:11.5px;
+  color:var(--muted);font-weight:500;border:none;text-align:center}
+.hm th.rh{text-align:right;white-space:nowrap}
+.hm td{padding:0;border:none}
+.hm .cell{border-radius:2px;padding:9px 6px;text-align:center;font-family:var(--fm);
+  font-size:12.5px;font-weight:500;font-variant-numeric:tabular-nums}
+
+/* two-col */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(276px,1fr));gap:16px;margin:22px 0}
+.card{background:var(--panel);border:1px solid var(--hair);border-radius:3px;padding:17px 18px}
+.card h3{font-size:15.5px;margin-bottom:7px}
+.card p{font-size:13.5px;line-height:1.55;color:var(--ink-2);margin-bottom:0}
+.card p+p{margin-top:9px}
+
+/* steps */
+.steps{list-style:none;padding:0;margin:22px 0;max-width:none}
+.steps li{display:grid;grid-template-columns:auto 1fr;gap:16px;padding:16px 0;
+  border-top:1px solid var(--hair);margin:0}
+.steps li:last-child{border-bottom:1px solid var(--hair)}
+.steps .ph{font-family:var(--fm);font-size:11.5px;color:var(--rule);font-weight:600;
+  letter-spacing:.06em;white-space:nowrap;padding-top:2px;min-width:84px}
+.steps h3{font-size:15.5px;margin-bottom:5px}
+.steps p{font-size:13.5px;color:var(--ink-2);margin-bottom:0;max-width:66ch}
+
+/* nav */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--ground);
+  border-bottom:1px solid var(--hair);margin-inline:calc(50% - 50vw);
+  padding-inline:calc(50vw - 50% + 20px);padding-block:9px}
+nav.toc ol{display:flex;gap:2px;overflow-x:auto;list-style:none;padding:0;margin:0;
+  max-width:none;scrollbar-width:thin}
+nav.toc li{margin:0;flex:none}
+nav.toc a{font-family:var(--fm);font-size:11.5px;color:var(--muted);text-decoration:none;
+  padding:5px 9px;border-radius:3px;display:block;white-space:nowrap}
+nav.toc a:hover{color:var(--ink);background:var(--panel-2)}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--rule);outline-offset:2px}
+
+/* sources */
+.src{font-size:12.5px;color:var(--ink-2);line-height:1.6}
+.src ol{columns:2;column-gap:32px;padding-left:18px;max-width:none}
+.src li{margin-bottom:6px;break-inside:avoid}
+@media (max-width:640px){.src ol{columns:1}}
+.foot{margin-top:52px;padding-top:20px;border-top:1px solid var(--hair);font-size:12.5px;
+  color:var(--muted);max-width:74ch}
+
+/* heatmap cells — диверг. шкала, цвет и текст заданы парно для каждой темы */
+.h-n3{background:#a82f2f;color:#fff}
+.h-n2{background:#e78383;color:#3a0f0f}
+.h-n1{background:#fbdcdc;color:#7d2121}
+.h-p1{background:#cde2fb;color:#0d366b}
+.h-p2{background:#9ec5f4;color:#0d366b}
+.h-p3{background:#5598e7;color:#fff}
+.h-p4{background:#2a78d6;color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --hm-n3:#e06a6a;--hm-n3t:#2a0808;--hm-n2:#a82f2f;--hm-n2t:#fff;--hm-n1:#5c1818;--hm-n1t:#f3b4b4;
+  --hm-p1:#0d366b;--hm-p1t:#b7d3f6;--hm-p2:#184f95;--hm-p2t:#cde2fb;--hm-p3:#2a78d6;--hm-p3t:#fff;
+  --hm-p4:#6da7ec;--hm-p4t:#08203f}}
+:root[data-theme="dark"]{
+  --hm-n3:#e06a6a;--hm-n3t:#2a0808;--hm-n2:#a82f2f;--hm-n2t:#fff;--hm-n1:#5c1818;--hm-n1t:#f3b4b4;
+  --hm-p1:#0d366b;--hm-p1t:#b7d3f6;--hm-p2:#184f95;--hm-p2t:#cde2fb;--hm-p3:#2a78d6;--hm-p3t:#fff;
+  --hm-p4:#6da7ec;--hm-p4t:#08203f}
+:root[data-theme="dark"] .h-n3,
+:root:not([data-theme="light"]) .h-n3{background:var(--hm-n3,#a82f2f);color:var(--hm-n3t,#fff)}
+:root[data-theme="dark"] .h-n2,
+:root:not([data-theme="light"]) .h-n2{background:var(--hm-n2,#e78383);color:var(--hm-n2t,#3a0f0f)}
+:root[data-theme="dark"] .h-n1,
+:root:not([data-theme="light"]) .h-n1{background:var(--hm-n1,#fbdcdc);color:var(--hm-n1t,#7d2121)}
+:root[data-theme="dark"] .h-p1,
+:root:not([data-theme="light"]) .h-p1{background:var(--hm-p1,#cde2fb);color:var(--hm-p1t,#0d366b)}
+:root[data-theme="dark"] .h-p2,
+:root:not([data-theme="light"]) .h-p2{background:var(--hm-p2,#9ec5f4);color:var(--hm-p2t,#0d366b)}
+:root[data-theme="dark"] .h-p3,
+:root:not([data-theme="light"]) .h-p3{background:var(--hm-p3,#5598e7);color:var(--hm-p3t,#fff)}
+:root[data-theme="dark"] .h-p4,
+:root:not([data-theme="light"]) .h-p4{background:var(--hm-p4,#2a78d6);color:var(--hm-p4t,#fff)}
+.hm .cell{transition:filter .12s}
+.hm .cell:hover{filter:brightness(1.07)}
+svg rect[data-v],svg circle[data-v]{transition:opacity .12s}
+svg g.mark:hover rect,svg g.mark:hover circle{opacity:.82}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+
+<header class="top">
+  <div class="eyebrow">
+    <span>Инвестиционная аналитика</span><i class="dot"></i>
+    <span>Контейнерные ИИ-ЦОД · Российская Федерация</span><i class="dot"></i>
+    <span>19 сентября 2026</span>
+  </div>
+  <h1>Контейнерные ИИ-ЦОД в России: проверка гипотезы</h1>
+  <p class="lede">Разбор бизнес-модели модульных дата-центров под аренду GPU-мощностей: выбор региона,
+  закупка оборудования, юнит-экономика на горизонте пяти лет и юридическая конструкция привлечения
+  инвесторов. Все расчёты — на открытых данных сентября 2026 года.</p>
+</header>
+
+<nav class="toc" aria-label="Разделы">
+  <ol>
+    <li><a href="#verdict">Вердикт</a></li>
+    <li><a href="#s1">1 · Гипотеза</a></li>
+    <li><a href="#s2">2 · Спрос</a></li>
+    <li><a href="#s3">3 · Экономика</a></li>
+    <li><a href="#s4">4 · Регион</a></li>
+    <li><a href="#s5">5 · Технология</a></li>
+    <li><a href="#s6">6 · Оборудование</a></li>
+    <li><a href="#s7">7 · Право и МЛМ</a></li>
+    <li><a href="#s8">8 · Конструкция</a></li>
+    <li><a href="#s9">9 · План</a></li>
+    <li><a href="#s10">10 · Риски</a></li>
+    <li><a href="#src">Источники</a></li>
+  </ol>
+</nav>
+
+<section id="verdict" style="margin-top:34px">
+  <div class="verdict">
+    <h4>Вердикт в трёх строках</h4>
+    <p><strong>Рынок реален.</strong> Дефицит вычислительных мощностей в России подтверждается цифрами:
+    потребление облачных GPU выросло на 507% за первое полугодие 2026 года, рынок аренды GPU-серверов
+    удваивается с 17 до 34 млрд ₽, московские ЦОД заполнены на 95%, цена стойки выросла на 15–31% за год.</p>
+    <p><strong>Экономика — на грани.</strong> Российская премия в ставке аренды (×1,65–1,76 к миру)
+    <em>меньше</em>, чем наценка на закупку железа через параллельный импорт (×1,75–1,90). Проект выходит
+    на приемлемую доходность только при масштабе от 10 МВт, ставке от 450 ₽/GPU·час и утилизации от 80%
+    с долгосрочными контрактами. Модуль на 1 МВт при текущих ценах закупки убыточен.</p>
+    <p><strong>МЛМ-финансирование — стоп.</strong> Многоуровневая сеть привлечения <em>инвесторов</em> с
+    вознаграждением за привлечение следующих — это состав ст. 172.2 УК РФ и прямой путь в реестр
+    ЦБ. Задача решается законными инструментами (ЗПИФ для квалифицированных инвесторов, ЦФА,
+    инвестиционная платформа), а «сетевой» принцип остаётся — но в привлечении <em>клиентов</em> и
+    <em>площадок</em>, не денег.</p>
+  </div>
+</section>
+
+<section id="s1">
+  <span class="snum">РАЗДЕЛ 01</span>
+  <h2>Что в исходной гипотезе проверяемо</h2>
+  <p>Гипотеза состоит из семи утверждений. Пять подтверждаются данными полностью или частично,
+  одно опровергается расчётом, одно юридически недопустимо.</p>
+
+  <div class="tbl">
+  <table>
+    <caption><b>Постатейная проверка</b>Каждый тезис сверен с открытыми источниками и моделью.</caption>
+    <thead><tr><th style="width:27%">Утверждение</th><th style="width:13%">Статус</th><th>Что показывают данные</th></tr></thead>
+    <tbody>
+      <tr><td>Спрос на аренду мощностей в России колоссальный</td>
+          <td><span class="badge b-good">Подтверждено</span></td>
+          <td>+507% потребления облачных GPU за I пол. 2026; рынок аренды 17 → 34 млрд ₽; только 9% компаний
+          полностью обеспечены мощностями; заполненность московских ЦОД 95%.</td></tr>
+      <tr><td>Спрос в мире колоссальный</td>
+          <td><span class="badge b-warn">Частично</span></td>
+          <td>Рынок аренды GPU $52 млрд в 2026 → ~$199 млрд к 2031. Но предложение растёт быстрее спроса:
+          ставка H100 упала с $8–10/ч до $1,80–3,50/ч (−64…−75%), в 2025 году на рынок вышли 300+ новых
+          neocloud-провайдеров. И этот спрос российскому ЦОД недоступен — санкции, платежи, трансграничная передача данных.</td></tr>
+      <tr><td>Контейнерный формат даёт лёгкое масштабирование</td>
+          <td><span class="badge b-good">Подтверждено</span></td>
+          <td>Развёртывание модуля 4–16 недель против 12–24 месяцев для капитального строительства,
+          CAPEX распределён во времени. Оговорка — в разделе 5: под ИИ нужен liquid-ready контейнер, не майнинговый.</td></tr>
+      <tr><td>Нужен регион с самой дешёвой электроэнергией</td>
+          <td><span class="badge b-crit">Опровергнуто</span></td>
+          <td>Разброс тарифа от 2,5 до 7,5 ₽/кВт·ч меняет IRR проекта на <strong>1,3 п.п.</strong> Цена закупки
+          сервера меняет IRR на <strong>13,8 п.п.</strong> Электроэнергия — 9,6% OPEX и 3,7% выручки, а не 50–70%, как в майнинге.</td></tr>
+      <tr><td>Есть налоговые льготы для ИИ-кластеров</td>
+          <td><span class="badge b-good">Подтверждено</span></td>
+          <td>Реестр ЦОД запущен 01.03.2026 (244-ФЗ, ПП № 1932) — минус 50% налога на имущество до 31.12.2030.
+          В законопроекте об ИИ — «приоритетные ЦОД для ИИ» и специальные энергозоны: льготный тариф,
+          ускоренное техприсоединение, сетевая инфраструктура за счёт бюджета. Магаданская ОЭЗ (157-ФЗ от 25.05.2026) —
+          таможенная льгота на ввоз оборудования для ИТ-деятельности.</td></tr>
+      <tr><td>Оборудование можно закупать за рубежом без проблем</td>
+          <td><span class="badge b-crit">Опровергнуто</span></td>
+          <td>Россия в Tier 3 экспортного контроля США — прямой экспорт продвинутых GPU запрещён. Поставки идут
+          серыми каналами: наценка 75–90%, нет гарантии и RMA, нет вендорской поддержки. BIS за 12 месяцев
+          наложил ~$420 млн штрафов и конфискаций по контрабанде полупроводников.</td></tr>
+      <tr><td>Масштабирование по методике МЛМ, вход от 30 млн ₽</td>
+          <td><span class="badge b-crit">Недопустимо</span></td>
+          <td>Многоуровневое вознаграждение за привлечение инвесторов — признак финансовой пирамиды по
+          методологии ЦБ и состав ст. 172.2 УК РФ (до 6 лет при особо крупном размере). Законные
+          альтернативы — раздел 7.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="flag warn">
+    <h4><span class="badge b-warn">Уточнение</span> О звонке Трампа</h4>
+    <p>14 сентября 2026 года Дональд Трамп действительно позвонил Дженсену Хуангу во время его выступления
+    на All-In Summit и назвал дата-центры «нефтью следующих 20–25 лет» (формулировки «новое золото» в
+    стенограммах этого звонка нет). Содержательно важнее другое: это заявление о рынке США, и политика той
+    же администрации — это ровно тот механизм, который закрывает России доступ к ускорителям NVIDIA.
+    Для российского проекта американский энтузиазм вокруг ИИ-инфраструктуры не является попутным ветром;
+    он усиливает конкуренцию за поставки и ужесточает экспортный контроль.</p>
+  </div>
+</section>
+
+<section id="s2">
+  <span class="snum">РАЗДЕЛ 02</span>
+  <h2>Спрос: Россия и мир — это два разных рынка</h2>
+  <p>Тезис «спрос колоссальный везде» смешивает два рынка с противоположной динамикой цен. В России
+  предложение отстаёт от спроса и ставки растут. В мире предложение обгоняет спрос и ставки падают.
+  Российский ЦОД не может обслуживать мировой спрос, но мировая динамика цен постепенно
+  просачивается в Россию через ожидания клиентов и через удешевление железа на вторичном рынке.</p>
+
+  <div class="kpis">
+    <div class="kpi"><div class="k-l">Рынок аренды GPU-серверов в РФ</div>
+      <div class="k-v">34 млрд ₽</div><div class="k-s">прогноз 2026 · ×2 к 2025</div></div>
+    <div class="kpi"><div class="k-l">Рост потребления облачных GPU в РФ</div>
+      <div class="k-v">+507%</div><div class="k-s">I пол. 2026 к I пол. 2025</div></div>
+    <div class="kpi"><div class="k-l">Компаний, полностью обеспеченных мощностями</div>
+      <div class="k-v">9%</div><div class="k-s">остальные 91% — дефицит</div></div>
+    <div class="kpi"><div class="k-l">Стойка 5 кВт в Москве</div>
+      <div class="k-v">170,8 тыс ₽</div><div class="k-s">в месяц · +15,7% за год</div></div>
+    <div class="kpi"><div class="k-l">Ввод новых стоек в РФ за 2025</div>
+      <div class="k-v">4,6 тыс</div><div class="k-s">против 10,9 тыс в 2024</div></div>
+  </div>
+</section>
+
+
+<section id="s3">
+  <span class="snum">РАЗДЕЛ 03</span>
+  <h2>Экономика: где на самом деле лежат деньги</h2>
+  <p>Модель построена на модуле 1 МВт IT-нагрузки и масштабирована до 30 МВт. Конфигурация — серверы
+  HGX с восемью ускорителями H200, PUE 1,20 (сибирский климат плюс прямой жидкостный контур), горизонт
+  пять лет с терминальной стоимостью. Полные допущения — в приложенной финмодели (файл <span class="mono">model.xlsx</span> в репозитории: листы «Сценарии», «Допущения», «Модель», «Чувствительность», «Источники»; все показатели пересчитываются формулами).</p>
+
+  <figure>
+    <div class="f-head">
+      <h3>Что двигает доходность, а что нет</h3>
+      <div class="sub">Изменение IRR проекта 10 МВт при отклонении одного фактора от базового сценария, процентных пунктов</div>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--r4)"></i>ухудшение фактора</span>
+      <span><i style="background:var(--b4)"></i>улучшение фактора</span>
+    </div>
+    <div class="svgbox"><svg viewBox="0 0 748 330" role="img" aria-label="Влияние факторов на IRR проекта, процентных пунктов">
+<line x1="216.2" y1="22" x2="216.2" y2="302" stroke="var(--hair)" stroke-width="1"/>
+<text class="axis" x="216.2" y="320" text-anchor="middle">-10</text>
+<line x1="317.1" y1="22" x2="317.1" y2="302" stroke="var(--hair)" stroke-width="1"/>
+<text class="axis" x="317.1" y="320" text-anchor="middle">-5</text>
+<line x1="418.0" y1="22" x2="418.0" y2="302" stroke="var(--hair)" stroke-width="1"/>
+<text class="axis" x="418.0" y="320" text-anchor="middle">0</text>
+<line x1="518.9" y1="22" x2="518.9" y2="302" stroke="var(--hair)" stroke-width="1"/>
+<text class="axis" x="518.9" y="320" text-anchor="middle">+5</text>
+<line x1="619.8" y1="22" x2="619.8" y2="302" stroke="var(--hair)" stroke-width="1"/>
+<text class="axis" x="619.8" y="320" text-anchor="middle">+10</text>
+<text class="catlabel" x="184" y="48.0" text-anchor="end" style="font-weight:500">Ставка аренды</text>
+<g class="mark"><title>Ставка аренды — 250 ₽/ч: -10,3 п.п. к IRR</title><rect x="210.1" y="34" width="206.9" height="19" rx="3" fill="var(--r4)"/><rect x="210.1" y="30" width="207.9" height="27" fill="transparent"/></g>
+<text class="dlabel" x="202.1" y="48.0" text-anchor="end">-10,3</text>
+<g class="mark"><title>Ставка аренды — 450 ₽/ч: +8,0 п.п. к IRR</title><rect x="419.0" y="34" width="160.5" height="19" rx="3" fill="var(--b4)"/><rect x="418.0" y="30" width="161.5" height="27" fill="transparent"/></g>
+<text class="dlabel" x="587.5" y="48.0">+8,0</text>
+<text class="axis" x="704" y="48.0" text-anchor="end" style="font-size:10.5px">250 ₽/ч → 450 ₽/ч</text>
+<text class="catlabel" x="184" y="86.0" text-anchor="end" style="font-weight:500">Цена сервера</text>
+<g class="mark"><title>Цена сервера — 48 млн ₽: -4,6 п.п. к IRR</title><rect x="325.2" y="72" width="91.8" height="19" rx="3" fill="var(--r4)"/><rect x="325.2" y="68" width="92.8" height="27" fill="transparent"/></g>
+<text class="dlabel" x="317.2" y="86.0" text-anchor="end">-4,6</text>
+<g class="mark"><title>Цена сервера — 27 млн ₽: +9,2 п.п. к IRR</title><rect x="419.0" y="72" width="184.7" height="19" rx="3" fill="var(--b4)"/><rect x="418.0" y="68" width="185.7" height="27" fill="transparent"/></g>
+<text class="dlabel" x="611.7" y="86.0">+9,2</text>
+<text class="axis" x="704" y="86.0" text-anchor="end" style="font-size:10.5px">48 млн ₽ → 27 млн ₽</text>
+<text class="catlabel" x="184" y="124.0" text-anchor="end" style="font-weight:500">Эрозия ставки</text>
+<g class="mark"><title>Эрозия ставки — 0%/год: +7,1 п.п. к IRR</title><rect x="419.0" y="110" width="142.3" height="19" rx="3" fill="var(--b4)"/><rect x="418.0" y="106" width="143.3" height="27" fill="transparent"/></g>
+<text class="dlabel" x="569.3" y="124.0">+7,1</text>
+<text class="axis" x="704" y="124.0" text-anchor="end" style="font-size:10.5px">12%/год → 0%/год</text>
+<text class="catlabel" x="184" y="162.0" text-anchor="end" style="font-weight:500">Утилизация</text>
+<g class="mark"><title>Утилизация — 85%: +4,1 п.п. к IRR</title><rect x="419.0" y="148" width="81.7" height="19" rx="3" fill="var(--b4)"/><rect x="418.0" y="144" width="82.7" height="27" fill="transparent"/></g>
+<text class="dlabel" x="508.7" y="162.0">+4,1</text>
+<text class="axis" x="704" y="162.0" text-anchor="end" style="font-size:10.5px">75% → 85%</text>
+<text class="catlabel" x="184" y="200.0" text-anchor="end" style="font-weight:500">Отказы GPU</text>
+<g class="mark"><title>Отказы GPU — 5% CAPEX: -3,2 п.п. к IRR</title><rect x="353.4" y="186" width="63.6" height="19" rx="3" fill="var(--r4)"/><rect x="353.4" y="182" width="64.6" height="27" fill="transparent"/></g>
+<text class="dlabel" x="345.4" y="200.0" text-anchor="end">-3,2</text>
+<text class="axis" x="704" y="200.0" text-anchor="end" style="font-size:10.5px">5% CAPEX → 2% CAPEX</text>
+<text class="catlabel" x="184" y="238.0" text-anchor="end" style="font-weight:500">CAPEX площадки</text>
+<g class="mark"><title>CAPEX площадки — −60%, host: +3,1 п.п. к IRR</title><rect x="419.0" y="224" width="61.6" height="19" rx="3" fill="var(--b4)"/><rect x="418.0" y="220" width="62.6" height="27" fill="transparent"/></g>
+<text class="dlabel" x="488.6" y="238.0">+3,1</text>
+<text class="axis" x="704" y="238.0" text-anchor="end" style="font-size:10.5px">свой ЦОД → −60%, host</text>
+<text class="catlabel" x="184" y="276.0" text-anchor="end" style="font-weight:500">Тариф электроэнергии</text>
+<g class="mark"><title>Тариф электроэнергии — 7,5 ₽/кВт·ч: -0,8 п.п. к IRR</title><rect x="401.9" y="262" width="15.1" height="19" rx="3" fill="var(--r4)"/><rect x="401.9" y="258" width="16.1" height="27" fill="transparent"/></g>
+<text class="dlabel" x="393.9" y="276.0" text-anchor="end">-0,8</text>
+<g class="mark"><title>Тариф электроэнергии — 2,5 ₽/кВт·ч: +0,5 п.п. к IRR</title><rect x="419.0" y="262" width="9.1" height="19" rx="3" fill="var(--b4)"/><rect x="418.0" y="258" width="10.1" height="27" fill="transparent"/></g>
+<text class="dlabel" x="436.1" y="276.0">+0,5</text>
+<text class="axis" x="704" y="276.0" text-anchor="end" style="font-size:10.5px">7,5 ₽/кВт·ч → 2,5 ₽/кВт·ч</text>
+<line x1="418.0" y1="22" x2="418.0" y2="302" stroke="var(--hair-2)" stroke-width="1.5"/>
+</svg></div>
+    <figcaption><b>Тариф на электроэнергию — самый слабый рычаг из всех рассмотренных.</b>
+    Разброс от 2,5 до 7,5 ₽/кВт·ч меняет IRR на 1,3 п.п. Цена закупки сервера даёт размах 13,8 п.п.,
+    ставка аренды — 18,3 п.п. Базовый сценарий: 10 МВт, 350 ₽/GPU·час, утилизация 75%, IRR 7,8%.</figcaption>
+  </figure>
+
+  <p>Причина в структуре затрат. В майнинге электроэнергия — 50–70% операционных расходов, и там
+  тариф действительно решает всё. В ИИ-ЦОД электроэнергия составляет <strong>9,6% OPEX и 3,7% выручки</strong>,
+  потому что стоимость самого ускорителя на порядок выше стоимости электричества, которое он потребит
+  за срок службы. Один H200 стоит в России около 5,1 млн ₽ без НДС, а за четыре года — с учётом PUE и
+  типичной загрузки — потребит электроэнергии примерно на 225 тыс ₽ при тарифе
+  4,5 ₽/кВт·ч. Это 4,4% стоимости самого ускорителя.</p>
+
+  <div class="tbl"><table class="hm"><caption><b>IRR проекта 10 МВт за 5 лет, %</b>Цвет — знак и величина доходности: красный — стоимость разрушается, синий — создаётся. Ячейки в рамке проходят порог 22% годовых (ключевая ставка плюс премия за риск). Закупка сервера — 40 млн ₽, эрозия ставки 12% в год.</caption><thead><tr><th class="rh">₽/GPU·час</th><th>55%</th><th>65%</th><th>75%</th><th>85%</th></tr></thead><tbody><tr><th class="rh">250</th><td><div class="cell h-n3">-10,2</div></td><td><div class="cell h-n2">-6,4</div></td><td><div class="cell h-n1">-2,8</div></td><td><div class="cell h-p1">+0,7</div></td></tr><tr><th class="rh">300</th><td><div class="cell h-n2">-5,9</div></td><td><div class="cell h-n1">-1,6</div></td><td><div class="cell h-p1">+2,6</div></td><td><div class="cell h-p1">+6,5</div></td></tr><tr><th class="rh">350</th><td><div class="cell h-n1">-1,8</div></td><td><div class="cell h-p1">+3,1</div></td><td><div class="cell h-p2">+7,5</div></td><td><div class="cell h-p2">+11,4</div></td></tr><tr><th class="rh">400</th><td><div class="cell h-p1">+2,1</div></td><td><div class="cell h-p2">+7,3</div></td><td><div class="cell h-p2">+11,7</div></td><td><div class="cell h-p3">+15,7</div></td></tr><tr><th class="rh">450</th><td><div class="cell h-p1">+5,9</div></td><td><div class="cell h-p2">+11,0</div></td><td><div class="cell h-p3">+15,5</div></td><td><div class="cell h-p3">+19,8</div></td></tr><tr><th class="rh">500</th><td><div class="cell h-p2">+9,2</div></td><td><div class="cell h-p3">+14,3</div></td><td><div class="cell h-p3">+19,2</div></td><td><div class="cell h-p4" style="box-shadow:inset 0 0 0 2px var(--ink)">+23,8</div></td></tr><tr><th class="rh">550</th><td><div class="cell h-p2">+12,1</div></td><td><div class="cell h-p3">+17,6</div></td><td><div class="cell h-p4" style="box-shadow:inset 0 0 0 2px var(--ink)">+22,7</div></td><td><div class="cell h-p4" style="box-shadow:inset 0 0 0 2px var(--ink)">+27,7</div></td></tr></tbody></table></div>
+
+  <p>Карта читается так: при сегодняшней российской рознице на H200 (423–559 ₽/GPU·час) и утилизации
+  75–85% проект даёт 15–28% годовых. При ставке 300 ₽/час — той, по которой реально продаёт оператор
+  без бренда, через реселлеров и с дисконтом за отсутствие SLA — доходность падает до 2,6–6,5%.
+  <strong>Вся экономика проекта живёт в коридоре между оптовой и розничной ценой.</strong></p>
+
+  <figure>
+    <div class="f-head">
+      <h3>Масштаб помогает, но быстро упирается в плато</h3>
+      <div class="sub">Операционные расходы на мегаватт в год, млн ₽ · ставка 350 ₽/GPU·час, утилизация 75%</div>
+    </div>
+    <div class="svgbox"><svg viewBox="0 0 690 286" role="img" aria-label="Операционные расходы на мегаватт в зависимости от масштаба">
+<line x1="56" y1="230.0" x2="668" y2="230.0" stroke="var(--hair)" stroke-width="1"/>
+<text class="axis" x="46" y="234.0" text-anchor="end">0</text>
+<line x1="56" y1="194.3" x2="668" y2="194.3" stroke="var(--hair)" stroke-width="1"/>
+<text class="axis" x="46" y="198.3" text-anchor="end">100</text>
+<line x1="56" y1="158.6" x2="668" y2="158.6" stroke="var(--hair)" stroke-width="1"/>
+<text class="axis" x="46" y="162.6" text-anchor="end">200</text>
+<line x1="56" y1="122.9" x2="668" y2="122.9" stroke="var(--hair)" stroke-width="1"/>
+<text class="axis" x="46" y="126.9" text-anchor="end">300</text>
+<line x1="56" y1="87.1" x2="668" y2="87.1" stroke="var(--hair)" stroke-width="1"/>
+<text class="axis" x="46" y="91.1" text-anchor="end">400</text>
+<line x1="56" y1="51.4" x2="668" y2="51.4" stroke="var(--hair)" stroke-width="1"/>
+<text class="axis" x="46" y="55.4" text-anchor="end">500</text>
+<g class="mark"><title>0,5 МВт: 519 млн ₽ операционных расходов на мегаватт в год</title><rect x="81.0" y="44.6" width="52" height="185.4" rx="4" fill="var(--s1)"/><rect x="81.0" y="225.0" width="52" height="5" fill="var(--s1)"/><rect x="73.0" y="30" width="68" height="200" fill="transparent"/></g>
+<text class="catlabel" x="107.0" y="251" text-anchor="middle">0,5 МВт</text>
+<text class="dlabel" x="107.0" y="36.6" text-anchor="middle">519</text>
+<g class="mark"><title>1 МВт: 404 млн ₽ операционных расходов на мегаватт в год</title><rect x="183.0" y="85.7" width="52" height="144.3" rx="4" fill="var(--s1)"/><rect x="183.0" y="225.0" width="52" height="5" fill="var(--s1)"/><rect x="175.0" y="30" width="68" height="200" fill="transparent"/></g>
+<text class="catlabel" x="209.0" y="251" text-anchor="middle">1 МВт</text>
+<g class="mark"><title>2 МВт: 345 млн ₽ операционных расходов на мегаватт в год</title><rect x="285.0" y="106.8" width="52" height="123.2" rx="4" fill="var(--s1)"/><rect x="285.0" y="225.0" width="52" height="5" fill="var(--s1)"/><rect x="277.0" y="30" width="68" height="200" fill="transparent"/></g>
+<text class="catlabel" x="311.0" y="251" text-anchor="middle">2 МВт</text>
+<g class="mark"><title>5 МВт: 311 млн ₽ операционных расходов на мегаватт в год</title><rect x="387.0" y="118.9" width="52" height="111.1" rx="4" fill="var(--s1)"/><rect x="387.0" y="225.0" width="52" height="5" fill="var(--s1)"/><rect x="379.0" y="30" width="68" height="200" fill="transparent"/></g>
+<text class="catlabel" x="413.0" y="251" text-anchor="middle">5 МВт</text>
+<g class="mark"><title>10 МВт: 299 млн ₽ операционных расходов на мегаватт в год</title><rect x="489.0" y="123.2" width="52" height="106.8" rx="4" fill="var(--s1)"/><rect x="489.0" y="225.0" width="52" height="5" fill="var(--s1)"/><rect x="481.0" y="30" width="68" height="200" fill="transparent"/></g>
+<text class="catlabel" x="515.0" y="251" text-anchor="middle">10 МВт</text>
+<g class="mark"><title>30 МВт: 291 млн ₽ операционных расходов на мегаватт в год</title><rect x="591.0" y="126.1" width="52" height="103.9" rx="4" fill="var(--s1)"/><rect x="591.0" y="225.0" width="52" height="5" fill="var(--s1)"/><rect x="583.0" y="30" width="68" height="200" fill="transparent"/></g>
+<text class="catlabel" x="617.0" y="251" text-anchor="middle">30 МВт</text>
+<text class="dlabel" x="617.0" y="118.1" text-anchor="middle">291</text>
+<line x1="311.0" y1="122.9" x2="664" y2="122.9" stroke="var(--s2)" stroke-width="2" stroke-dasharray="0"/>
+<text class="dlabel" x="321.2" y="113.9" style="fill:var(--ink-2);font-size:11px">плато ≈ 300 млн ₽/МВт начиная с 5 МВт</text>
+<line x1="56" y1="230.0" x2="668" y2="230.0" stroke="var(--hair-2)" stroke-width="1"/>
+<text class="axis" x="46" y="18" text-anchor="end" style="fill:var(--ink-2)">млн ₽</text>
+</svg></div>
+    <figcaption><b>Главный выигрыш достигается на отрезке от 0,5 до 5 МВт: OPEX на мегаватт падает с 519
+    до 311 млн ₽.</b> Дальше кривая почти плоская — между 10 и 30 МВт разница всего 8 млн ₽ на мегаватт.
+    Вывод для стратегии: цель первой очереди — как можно быстрее пройти 5 МВт, дальше гнаться за
+    масштабом ради удельных затрат смысла нет.
+    <details class="tv"><summary>Показать таблицей</summary><div class="tbl"><table>
+      <thead><tr><th>Масштаб</th><th class="num">OPEX, млн ₽/МВт в год</th><th class="num">CAPEX, млрд ₽</th><th class="num">EBITDA-маржа</th></tr></thead>
+      <tbody>
+        <tr><td>0,5 МВт</td><td class="num">519</td><td class="num">2,1</td><td class="num">54,9%</td></tr>
+        <tr><td>1 МВт</td><td class="num">404</td><td class="num">4,2</td><td class="num">65,3%</td></tr>
+        <tr><td>2 МВт</td><td class="num">345</td><td class="num">8,2</td><td class="num">70,3%</td></tr>
+        <tr><td>5 МВт</td><td class="num">311</td><td class="num">20,5</td><td class="num">73,4%</td></tr>
+        <tr><td>10 МВт</td><td class="num">299</td><td class="num">40,9</td><td class="num">74,4%</td></tr>
+        <tr><td>30 МВт</td><td class="num">291</td><td class="num">122,6</td><td class="num">75,1%</td></tr>
+      </tbody></table></div></details></figcaption>
+  </figure>
+
+  <div class="flag">
+    <h4><span class="badge b-crit">Главный риск модели</span> CAPEX на 80% состоит из GPU</h4>
+    <p>В модуле 10 МВт ускорители стоят 33,3 млрд ₽ из 40,9 млрд ₽ общего CAPEX. Здание, охлаждение,
+    электрика и подключение — 7,5 млрд, то есть 18%. Это значит, что <em>любая</em> экономия на площадке,
+    регионе, тарифе и техприсоединении работает с 18% капитала, а цена закупки железа — со всеми 80%.
+    Переговорная позиция по закупке GPU важнее выбора региона примерно в четыре раза.</p>
+  </div>
+</section>
+
+<section id="s4">
+  <span class="snum">РАЗДЕЛ 04</span>
+  <h2>Регион: «самая дешёвая электроэнергия» — не тот критерий</h2>
+  <p>Сначала о цифрах, которые часто путают. Тариф 1,77–1,97 ₽/кВт·ч, с которым Иркутская область
+  фигурирует как регион с самой дешёвой электроэнергией в России, — это тариф <em>для населения</em>.
+  Промышленный потребитель в том же регионе платит 3–5 ₽/кВт·ч, при среднероссийском промышленном
+  уровне 6–7 ₽/кВт·ч. Реальная экономия сибирской площадки против средней по стране — около
+  2,5 ₽/кВт·ч, или 25 млн ₽ в год на мегаватт. На фоне CAPEX в 4,1 млрд ₽ на тот же мегаватт это
+  второстепенная величина.</p>
+
+  <p>Критерий выбора площадки должен быть другим: <strong>доступная мощность, срок и цена
+  техприсоединения, магистральная связность, и только потом тариф.</strong> Именно здесь
+  самый дешёвый регион оказывается худшим.</p>
+
+  <div class="tbl">
+  <table>
+    <caption><b>Площадки: что на самом деле определяет выбор</b>Тарифы — для промышленных потребителей.
+    Стоимость техприсоединения — по данным исследования региональных энергокомиссий за 2025–2026 годы.</caption>
+    <thead><tr><th>Регион</th><th class="num">Тариф,<br>₽/кВт·ч</th><th>Свободная мощность</th>
+      <th>Особые условия</th><th>Оценка</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Иркутская область</strong></td><td class="num">3–5</td>
+        <td>Дефицит. Кластеру Иркутск–Бурятия–Забайкалье требуется <strong>+1050 МВт</strong> новой генерации
+        по схеме перспективного развития на 2026–2031</td>
+        <td>Майнинг на юге запрещён до 15.03.2031. Заявлены проекты на 154 и до 200 МВт — очередь на мощность занята</td>
+        <td><span class="badge b-crit">Дёшево, но мощности нет</span></td></tr>
+      <tr><td><strong>Хакасия</strong></td><td class="num">3–5</td>
+        <td>Саяно-Шушенская ГЭС, относительный профицит</td>
+        <td>Майнинг разрешён; регион — один из лидеров по легальному майнингу вместе с Красноярским краем</td>
+        <td><span class="badge b-good">Лучший баланс</span></td></tr>
+      <tr><td><strong>Красноярский край</strong></td><td class="num">3–5</td>
+        <td>Богучанская и Красноярская ГЭС, ангарский каскад</td>
+        <td>Формируется как крупнейший хаб ЦОД вместе с Иркутской областью; лучше связность, чем в Хакасии</td>
+        <td><span class="badge b-good">Лучший баланс</span></td></tr>
+      <tr><td><strong>Мурманская область</strong></td><td class="num">4–6</td>
+        <td>Кольская АЭС, профицит</td>
+        <td>Холодный климат — PUE до 1,1 круглый год. Но техприсоединение 45–65 млн ₽/МВт</td>
+        <td><span class="badge b-warn">Дорогое подключение</span></td></tr>
+      <tr><td><strong>Магаданская область</strong></td><td class="num">5–7</td>
+        <td>Ограниченная</td>
+        <td>ОЭЗ: таможенная льгота на ввоз оборудования для ИТ-деятельности (157-ФЗ от 25.05.2026),
+        УСН 2,5% / 7% для аккредитованных ИТ до 2030 года</td>
+        <td><span class="badge b-neut">Таможенный хаб, не площадка</span></td></tr>
+      <tr><td><strong>Москва и область</strong></td><td class="num">6–8</td>
+        <td>Исчерпана: заполненность 95%, энергетики отказывают в подключении — мощность
+        зарезервирована до 2028 года</td>
+        <td>Здесь клиент и максимальная ставка: 170,8 тыс ₽ за стойку 5 кВт в месяц. ТП 50–80 млн ₽/МВт</td>
+        <td><span class="badge b-warn">Есть спрос, нет мощности</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="flag ok">
+    <h4><span class="badge b-good">Рекомендация</span> Хакасия или юг Красноярского края</h4>
+    <p>Тариф практически такой же, как в Иркутской области, но без её двух блокирующих факторов:
+    нет запрета на майнинг (что снимает настороженность сетевой организации к энергоёмкой нагрузке
+    и упрощает диалог о мощности) и нет занятой очереди на техприсоединение под чужие проекты
+    на 150–200 МВт. Магаданскую ОЭЗ имеет смысл рассматривать не как площадку, а как отдельный
+    таможенный контур для ввоза оборудования.</p>
+  </div>
+
+  <p>Отдельный пункт, который нужно заложить в модель заранее: Минэнерго добивается перехода ЦОД и
+  майнинга на оплату услуг по передаче электроэнергии исходя из <strong>90% заявленной максимальной
+  мощности</strong>, а не фактического потребления, с 2027 года (обсуждается смягчение до 70% и льготный
+  период 3–5 лет для новых объектов). Минцифры против. Если норма пройдёт в жёстком варианте,
+  недозагруженный ЦОД начнёт платить за мощность, которую не потребляет, — это прямой удар по
+  экономике первых лет, когда утилизация ещё не набрана.</p>
+</section>
+
+<section id="s5">
+  <span class="snum">РАЗДЕЛ 05</span>
+  <h2>Технология: контейнер под ИИ — это не контейнер под майнинг</h2>
+  <p>Идея модульного развёртывания верна: типовой модуль разворачивается за 4–16 недель против
+  12–24 месяцев для капитального ЦОД, CAPEX распределяется во времени, мощность добавляется по мере
+  набора нагрузки. Снижение капитальных затрат против традиционного строительства достигает 50%.
+  Но техническое содержание модуля под ИИ принципиально иное.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Плотность мощности</h3>
+      <p>Классический контейнерный ЦОД проектировался под 5–15 кВт на стойку с воздушным охлаждением.
+      Стойка с 72 ускорителями нового поколения потребляет до 130 кВт, а к 2026–2027 годам ожидаются
+      конфигурации до 300 кВт на шкаф.</p>
+      <p>Воздух на таких плотностях не работает. Нужен прямой жидкостный контур или иммерсия,
+      CDU, сухие градирни, резервирование по гидравлике.</p>
+    </div>
+    <div class="card">
+      <h3>Динамика нагрузки</h3>
+      <p>GPU-нагрузка меняется от 0 до 100% за миллисекунды, с пиками до 130–190% номинала.
+      Это жёстче требования к ИБП, распределительной сети и к согласованию с сетевой организацией,
+      чем у любого классического ЦОД или майнинг-фермы.</p>
+      <p>Б/у майнинговый контейнер под эту задачу не адаптируется — меняется вся инженерия,
+      остаётся только коробка.</p>
+    </div>
+    <div class="card">
+      <h3>Стоимость и сроки</h3>
+      <p>Модульный ЦОД класса Tier II: 600–900 млн ₽ за мегаватт, или 7–15 тыс. $ за кВт установленной
+      мощности. Liquid-ready исполнение — по верхней границе диапазона и выше.</p>
+      <p>В модели заложено 750 тыс. ₽ на кВт IT-нагрузки. Размещение на площадке предприятия
+      с готовой подстанцией снижает эту статью до ~300 тыс. ₽/кВт.</p>
+    </div>
+    <div class="card">
+      <h3>Связность</h3>
+      <p>Сибирская площадка означает 40–60 мс RTT до Москвы. Для обучения моделей это неважно —
+      задача пакетная. Для инференса в продакшене, интерактивных сервисов и рабочих мест это
+      критично.</p>
+      <p>Отсюда следует продуктовая специализация: <strong>сибирские модули под обучение и
+      пакетную обработку, московские мощности — под инференс.</strong></p>
+    </div>
+  </div>
+</section>
+
+<section id="s6">
+  <span class="snum">РАЗДЕЛ 06</span>
+  <h2>Оборудование: наценка съедает премию</h2>
+  <p>Это центральный расчёт всей аналитики. Тезис «мы можем без проблем закупать оборудование за
+  рубежом» не выдерживает проверки — не потому, что купить нельзя, а потому, что цена покупки
+  обнуляет преимущество российских ставок аренды.</p>
+
+  <figure>
+    <div class="f-head">
+      <h3>Российская премия: во сколько раз дороже, чем в мире</h3>
+      <div class="sub">Отношение российской цены к мировой · сентябрь 2026 · курс ЦБ 84,20 ₽/$</div>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--s1)"></i>наценка на закупку железа</span>
+      <span><i style="background:var(--s2)"></i>премия в ставке аренды</span>
+    </div>
+    <div class="svgbox"><svg viewBox="0 0 700 300" role="img" aria-label="Отношение российских цен к мировым, разы">
+<line x1="52" y1="246.0" x2="680" y2="246.0" stroke="var(--hair)" stroke-width="1"/>
+<text class="axis" x="42" y="250.0" text-anchor="end">×0,0</text>
+<line x1="52" y1="191.0" x2="680" y2="191.0" stroke="var(--hair)" stroke-width="1"/>
+<text class="axis" x="42" y="195.0" text-anchor="end">×0,5</text>
+<line x1="52" y1="136.0" x2="680" y2="136.0" stroke="var(--hair)" stroke-width="1"/>
+<text class="axis" x="42" y="140.0" text-anchor="end">×1,0</text>
+<line x1="52" y1="81.0" x2="680" y2="81.0" stroke="var(--hair)" stroke-width="1"/>
+<text class="axis" x="42" y="85.0" text-anchor="end">×1,5</text>
+<line x1="52" y1="26.0" x2="680" y2="26.0" stroke="var(--hair)" stroke-width="1"/>
+<text class="axis" x="42" y="30.0" text-anchor="end">×2,0</text>
+<line x1="52" y1="136.0" x2="680" y2="136.0" stroke="var(--hair-2)" stroke-width="1.5"/>
+<text class="axis" x="676" y="128.0" text-anchor="end" style="fill:var(--ink-2)">паритет с мировой ценой</text>
+<g class="mark"><title>NVIDIA H100, железо: в 1,75 раза дороже мировой цены</title>
+<rect x="156.0" y="53.5" width="46" height="82.5" rx="4" fill="var(--s1)"/>
+<rect x="156.0" y="131.0" width="46" height="5" fill="var(--s1)"/>
+<rect x="150.0" y="26" width="58" height="220" fill="transparent"/></g>
+<text class="dlabel" x="179.0" y="45.5" text-anchor="middle">×1,75</text>
+<g class="mark"><title>NVIDIA H100, аренда: в 1,65 раза дороже мировой цены</title>
+<rect x="216.0" y="64.5" width="46" height="71.5" rx="4" fill="var(--s2)"/>
+<rect x="216.0" y="131.0" width="46" height="5" fill="var(--s2)"/>
+<rect x="210.0" y="26" width="58" height="220" fill="transparent"/></g>
+<text class="dlabel" x="239.0" y="56.5" text-anchor="middle">×1,65</text>
+<text class="catlabel" x="209.0" y="268" text-anchor="middle" style="font-weight:500">NVIDIA H100</text>
+<g class="mark"><title>NVIDIA H200, железо: в 1,90 раза дороже мировой цены</title>
+<rect x="470.0" y="37.0" width="46" height="99.0" rx="4" fill="var(--s1)"/>
+<rect x="470.0" y="131.0" width="46" height="5" fill="var(--s1)"/>
+<rect x="464.0" y="26" width="58" height="220" fill="transparent"/></g>
+<text class="dlabel" x="493.0" y="29.0" text-anchor="middle">×1,90</text>
+<g class="mark"><title>NVIDIA H200, аренда: в 1,76 раза дороже мировой цены</title>
+<rect x="530.0" y="52.4" width="46" height="83.6" rx="4" fill="var(--s2)"/>
+<rect x="530.0" y="131.0" width="46" height="5" fill="var(--s2)"/>
+<rect x="524.0" y="26" width="58" height="220" fill="transparent"/></g>
+<text class="dlabel" x="553.0" y="44.4" text-anchor="middle">×1,76</text>
+<text class="catlabel" x="523.0" y="268" text-anchor="middle" style="font-weight:500">NVIDIA H200</text>
+<line x1="52" y1="246.0" x2="680" y2="246.0" stroke="var(--hair-2)" stroke-width="1"/>
+</svg></div>
+    <figcaption><b>Для обоих поколений ускорителей наценка на железо выше премии в аренде.</b>
+    По H200: закупка ×1,90 против аренды ×1,76. По H100: ×1,75 против ×1,65. Разрыв в 10–14 процентных
+    пунктов — это и есть та часть маржи, которую российский оператор теряет на входе по сравнению
+    с зарубежным конкурентом. Источник цен: розница российских поставщиков (H200 NVL 141 ГБ —
+    6,24 млн ₽ с НДС) и ставки российских облаков против медианных ставок специализированных
+    GPU-облаков в мире.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="f-head">
+      <h3>Ландшафт ставок аренды: где стоит Россия</h3>
+      <div class="sub">$ за GPU-час, H100 если не указано иное · гиперскейлеры — AWS, Azure, Google Cloud</div>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--s1)"></i>мировой рынок</span>
+      <span><i style="background:var(--s2)"></i>Россия</span>
+    </div>
+    <div class="svgbox"><svg viewBox="0 0 846 302" role="img" aria-label="Диапазоны ставок аренды GPU, долларов за GPU-час">
+<line x1="292.0" y1="26" x2="292.0" y2="276" stroke="var(--hair)" stroke-width="1"/>
+<text class="axis" x="292.0" y="292" text-anchor="middle">$0</text>
+<line x1="358.5" y1="26" x2="358.5" y2="276" stroke="var(--hair)" stroke-width="1"/>
+<text class="axis" x="358.5" y="292" text-anchor="middle">$2</text>
+<line x1="424.9" y1="26" x2="424.9" y2="276" stroke="var(--hair)" stroke-width="1"/>
+<text class="axis" x="424.9" y="292" text-anchor="middle">$4</text>
+<line x1="491.4" y1="26" x2="491.4" y2="276" stroke="var(--hair)" stroke-width="1"/>
+<text class="axis" x="491.4" y="292" text-anchor="middle">$6</text>
+<line x1="557.8" y1="26" x2="557.8" y2="276" stroke="var(--hair)" stroke-width="1"/>
+<text class="axis" x="557.8" y="292" text-anchor="middle">$8</text>
+<line x1="624.3" y1="26" x2="624.3" y2="276" stroke="var(--hair)" stroke-width="1"/>
+<text class="axis" x="624.3" y="292" text-anchor="middle">$10</text>
+<line x1="690.8" y1="26" x2="690.8" y2="276" stroke="var(--hair)" stroke-width="1"/>
+<text class="axis" x="690.8" y="292" text-anchor="middle">$12</text>
+<text class="catlabel" x="280" y="51.0" text-anchor="end">Гиперскейлеры, 2026</text>
+<g class="mark"><title>Гиперскейлеры, 2026: $7,89–12,29 за GPU-час</title>
+<rect x="554.2" y="41.5" width="146.2" height="10" rx="4" fill="var(--s1)"/>
+<rect x="554.2" y="34" width="216.2" height="25" fill="transparent"/></g>
+<text class="dlabel" x="709.4" y="51.0">$7,89–12,29</text>
+<text class="catlabel" x="280" y="85.0" text-anchor="end">Мир, начало 2024</text>
+<g class="mark"><title>Мир, начало 2024: $8,00–10,00 за GPU-час</title>
+<rect x="557.8" y="75.5" width="66.5" height="10" rx="4" fill="var(--s1)"/>
+<rect x="557.8" y="68" width="136.5" height="25" fill="transparent"/></g>
+<text class="dlabel" x="633.3" y="85.0">$8,00–10,00</text>
+<text class="catlabel" x="280" y="119.0" text-anchor="end">Россия, H200, сентябрь 2026</text>
+<g class="mark"><title>Россия, H200, сентябрь 2026: $5,02–6,64 за GPU-час</title>
+<rect x="458.8" y="109.5" width="53.8" height="10" rx="4" fill="var(--s2)"/>
+<rect x="458.8" y="102" width="123.8" height="25" fill="transparent"/></g>
+<text class="dlabel" x="521.7" y="119.0">$5,02–6,64</text>
+<text class="catlabel" x="280" y="153.0" text-anchor="end">Спец. GPU-облака, медиана, 2026</text>
+<g class="mark"><title>Спец. GPU-облака, медиана, 2026: $4,17 за GPU-час</title>
+<circle cx="430.6" cy="148.5" r="5.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/>
+<rect x="416.6" y="136" width="84" height="25" fill="transparent"/></g>
+<text class="dlabel" x="443.6" y="153.0">$4,17</text>
+<text class="catlabel" x="280" y="187.0" text-anchor="end">Россия, H100, сентябрь 2026</text>
+<g class="mark"><title>Россия, H100, сентябрь 2026: $4,12 за GPU-час</title>
+<circle cx="428.9" cy="182.5" r="5.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/>
+<rect x="414.9" y="170" width="84" height="25" fill="transparent"/></g>
+<text class="dlabel" x="441.9" y="187.0">$4,12</text>
+<text class="catlabel" x="280" y="221.0" text-anchor="end">Мир, II квартал 2026</text>
+<g class="mark"><title>Мир, II квартал 2026: $1,80–3,50 за GPU-час</title>
+<rect x="351.8" y="211.5" width="56.5" height="10" rx="4" fill="var(--s1)"/>
+<rect x="351.8" y="204" width="126.5" height="25" fill="transparent"/></g>
+<text class="dlabel" x="417.3" y="221.0">$1,80–3,50</text>
+<text class="catlabel" x="280" y="255.0" text-anchor="end">Маркетплейсы, минимум, 2026</text>
+<g class="mark"><title>Маркетплейсы, минимум, 2026: $1,38–1,49 за GPU-час</title>
+<rect x="337.9" y="245.5" width="3.7" height="10" rx="4" fill="var(--s1)"/>
+<rect x="337.9" y="238" width="73.7" height="25" fill="transparent"/></g>
+<text class="dlabel" x="350.5" y="255.0">$1,38–1,49</text>
+<line x1="292" y1="26" x2="292" y2="276" stroke="var(--hair-2)" stroke-width="1"/>
+</svg></div>
+    <figcaption><b>Российская ставка сегодня сидит примерно там, где мировая медиана специализированных
+    GPU-облаков, — но мировая цена падает, а российская держится на дефиците.</b> За два года мировая
+    ставка H100 снизилась с 8–10 до 1,80–3,50 $/час. В 2025 году на рынок вышли более 300 новых
+    neocloud-провайдеров. Российский рынок изолирован от этой конкуренции санкционным барьером —
+    но ровно этот же барьер делает железо дороже на 75–90%.</figcaption>
+  </figure>
+
+  <div class="flag">
+    <h4><span class="badge b-crit">Санкционный контур</span> Что означает «закупать за рубежом»</h4>
+    <p>Россия отнесена к третьему уровню американского экспортного контроля: прямой экспорт продвинутых
+    ускорителей запрещён, NVIDIA прекратила прямые продажи и закрыла бизнес в России ещё в 2023
+    финансовом году. Поставки идут через параллельный импорт и реэкспорт. За последние 12 месяцев
+    Бюро промышленности и безопасности США объявило о штрафах и конфискациях на сумму около $420 млн
+    по делам о контрабанде полупроводниковых технологий.</p>
+    <p>Практические последствия, которые нужно заложить в модель: наценка 75–90%; отсутствие вендорской
+    гарантии и процедуры RMA — в модели это 2% стоимости парка в год на отказы, и при росте до 5%
+    IRR падает на 3,2 п.п.; отсутствие официального доступа к обновлениям прошивок и корпоративной
+    поддержке; риск блокировки платежа и санкций против посредника; риск получить восстановленные
+    карты под видом новых. Единственный легальный таможенный контур в периметре РФ — свободная
+    таможенная зона Магаданской ОЭЗ для ИТ-деятельности.</p>
+  </div>
+
+  <p>Отсюда три практических следствия. Первое: <strong>H100 экономически интереснее H200</strong>.
+  При сопоставимых условиях — сервер по 26 млн ₽ и ставка 340 ₽/час против сервера по 40 млн ₽
+  и ставки 450 ₽/час — модель даёт IRR 26,1% против 23,3%, то есть примерно на 3 п.п. выше:
+  более низкая ставка аренды с запасом перекрывается более низкой ценой закупки. Для
+  большинства российских задач инференса и дообучения разницы в производительности
+  клиент не заметит. Второе:
+  закупка через льготный таможенный режим — не оптимизация, а условие выживания модели.
+  Третье: <strong>покупать надо под контракт, а не на склад.</strong> Ускоритель теряет
+  около четверти стоимости в год; железо, простоявшее полгода без клиента, уже не окупится.</p>
+</section>
+
+<section id="s7">
+  <span class="snum">РАЗДЕЛ 07</span>
+  <h2>Право: МЛМ-привлечение инвесторов — это стоп</h2>
+  <p>Здесь нужно быть предельно ясным, потому что цена ошибки — уголовная. Многоуровневая сеть, в
+  которой участник вносит деньги и получает вознаграждение за привлечение следующих вкладчиков, —
+  это не «методика масштабирования», а конструктивный признак финансовой пирамиды.</p>
+
+  <div class="flag">
+    <h4><span class="badge b-crit">Уголовный риск</span> Статья 172.2 УК РФ</h4>
+    <p>Состав — организация деятельности по привлечению денежных средств физических и юридических лиц
+    при отсутствии инвестиционной или иной законной предпринимательской деятельности, связанной с
+    использованием этих средств, в объёме, достаточном для выплат. Наказание — до четырёх лет
+    по части 1, до шести лет при крупном (свыше 1,5 млн ₽) и особо крупном (от 9 млн ₽) размере.
+    Обсуждается ужесточение.</p>
+    <p>Банк России ведёт публичный реестр компаний с признаками нелегальной деятельности и в 2024 году
+    выявил более 5 800 субъектов с признаками пирамид — рост на 23% к предыдущему году. Попадание в
+    список означает блокировку сайта, отказ банков в обслуживании и фактический конец проекта
+    независимо от того, есть ли за ним реальные дата-центры.</p>
+  </div>
+
+  <p>Методология ЦБ перечисляет признаки, и проектируемая схема при буквальном прочтении
+  задевает сразу несколько: реферальная программа или сетевой маркетинг как основа бизнес-модели,
+  выплаты за счёт средств новых участников, гарантирование доходности, агрессивная реклама с
+  обещанием высокой доходности. Важна не вывеска, а конструкция: законный сетевой маркетинг
+  строится на <em>продажах товара или услуги</em>, пирамида — на <em>взносах новых участников</em>.</p>
+
+  <div class="flag ok">
+    <h4><span class="badge b-good">Что при этом абсолютно законно</span></h4>
+    <p><strong>Агентская сеть для привлечения клиентов.</strong> Вознаграждение за то, что агент привёл
+    арендатора мощностей, — обычный агентский договор по главе 52 ГК РФ. Многоуровневость здесь
+    допустима: это продажа услуги, а не привлечение вкладов.</p>
+    <p><strong>Партнёрская сеть площадок.</strong> Предприятие предоставляет площадку и свободную
+    электрическую мощность, получает долю выручки размещённого модуля. Это договор, а не инвестиция
+    в общий котёл, и он решает ровно ту задачу «подключения предприятий со свободными мощностями»,
+    которая была в исходной гипотезе.</p>
+    <p><strong>Прямое владение оборудованием.</strong> Инвестор покупает серверы в собственность,
+    оператор размещает и монетизирует их по договору, доход делится от фактической выручки. Актив на
+    балансе инвестора, выплаты — из выручки клиентов, а не из взносов следующих инвесторов.
+    Это не пирамида по определению.</p>
+  </div>
+
+  <div class="tbl">
+  <table>
+    <caption><b>Законные конструкции привлечения капитала под чек от 30 млн ₽</b>
+    Ранжированы от простого к регулируемому.</caption>
+    <thead><tr><th style="width:24%">Инструмент</th><th style="width:19%">Регулирование</th>
+      <th style="width:19%">Кто инвестирует</th><th>Пригодность для этой задачи</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Покупка оборудования в собственность + договор на размещение и монетизацию</strong></td>
+        <td>ГК РФ: возмездное оказание услуг, агентский договор, аренда</td>
+        <td>Любые лица</td>
+        <td><span class="badge b-good">Оптимально на старте.</span> Быстро, без лицензий, инвестор владеет
+        реальным активом. Требует аккуратного договора: раздел выручки, а не гарантированная ставка;
+        ответственность за сохранность; порядок выхода и выкупа.</td></tr>
+      <tr><td><strong>ЗПИФ для квалифицированных инвесторов</strong></td>
+        <td>156-ФЗ; УК с лицензией ЦБ, спецдепозитарий</td>
+        <td>Только квалифицированные инвесторы</td>
+        <td><span class="badge b-good">Оптимально на масштабе.</span> Налог на прибыль внутри фонда не
+        возникает до выплаты пайщику. На ЗПИФ для квалов пришлось 80% прироста СЧА всех ПИФ в I кв. 2025.
+        Стоимость обслуживания оправдана от сотен миллионов рублей.</td></tr>
+      <tr><td><strong>Договор инвестиционного товарищества</strong></td>
+        <td>335-ФЗ</td><td>Квалифицированные инвесторы, юрлица</td>
+        <td>Хорош для закрытого клуба соинвесторов. Нотариальное удостоверение, управляющий товарищ,
+        ограничение на публичное предложение.</td></tr>
+      <tr><td><strong>Цифровые финансовые активы (ЦФА)</strong></td>
+        <td>259-ФЗ от 31.07.2020; оператор информационной системы в реестре ЦБ</td>
+        <td>Широкий круг, с ограничениями для неквалов</td>
+        <td>Законный аналог «токена мощности»: токенизация прав на долю выручки модуля. Позволяет
+        дробить и вторично обращать доли — то, ради чего обычно и придумывают МЛМ-схему.</td></tr>
+      <tr><td><strong>Инвестиционная платформа (краудинвестинг)</strong></td>
+        <td>259-ФЗ от 02.08.2019; оператор в реестре ЦБ</td>
+        <td>Привлекают юрлица и ИП; неквалифицированное физлицо — не более 600 тыс ₽ в год</td>
+        <td>Для массового привлечения малых чеков, не для 30 млн ₽. В 2026 году закон реформируется:
+        четыре способа инвестирования сокращаются до двух — займы и ценные бумаги.</td></tr>
+      <tr><td><strong>Доли в ООО</strong></td>
+        <td>ГК РФ, 14-ФЗ</td><td>Любые лица, не более 50 участников</td>
+        <td>Просто, но неликвидно и упирается в потолок 50 участников. Годится для первой очереди.</td></tr>
+      <tr><td><strong>Лизинг и возвратный лизинг оборудования</strong></td>
+        <td>164-ФЗ</td><td>Лизингодатель</td>
+        <td>Даёт инвестору обеспеченную позицию — право собственности на предмет лизинга до выкупа.
+        Хорошо сочетается с закупкой GPU.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="flag warn">
+    <h4><span class="badge b-warn">Обязательно</span> Чего нельзя обещать ни в одной конструкции</h4>
+    <p>Модель показывает валовую выручку на вложенные 30 млн ₽ в диапазоне 30–41% годовых <em>до</em>
+    операционных расходов, при утилизации 65%. После расходов и с учётом эрозии ставки это
+    примерно 18–25% в первый год с последующим снижением. Любое обещание фиксированной
+    доходности, «гарантированного» возврата или выплат независимо от загрузки — это переход
+    в зону ст. 172.2 и прямое указание на пирамиду в методологии ЦБ. Доход инвестора должен
+    быть жёстко привязан к фактической выручке конкретного оборудования, с полным раскрытием
+    утилизации и ставок.</p>
+  </div>
+</section>
+
+<section id="s8">
+  <span class="snum">РАЗДЕЛ 08</span>
+  <h2>Рабочая конструкция: три стороны вместо пирамиды</h2>
+  <p>Исходная идея содержит верное зерно — подключать предприятия со свободными мощностями и
+  привлекать капитал распределённо. Её нужно только пересобрать так, чтобы сетевой принцип работал
+  в дистрибуции, а не в финансировании.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Сторона 1 · Площадки-хосты</h3>
+      <p>Предприятия с невыбранной электрической мощностью и готовой подстанцией: заводы после
+      сокращения производства, котельные, объекты бывших майнинг-ферм, промплощадки при ГЭС.</p>
+      <p><strong>Что получают:</strong> плату за электроэнергию с наценкой плюс долю выручки модуля.
+      <strong>Что даёт проекту:</strong> снятие CAPEX на площадку и техприсоединение — с 750 до
+      ~300 тыс ₽ на кВт, плюс 3,1 п.п. к IRR и экономия 6–18 месяцев на подключении.</p>
+    </div>
+    <div class="card">
+      <h3>Сторона 2 · Инвесторы в оборудование</h3>
+      <p>Чек от 30 млн ₽ — это примерно один сервер 8×H100 или 2–4 сервера на картах для инференса.
+      Оборудование покупается в собственность инвестора либо в ЗПИФ.</p>
+      <p><strong>Что получают:</strong> долю фактической выручки своего оборудования за вычетом прямых
+      затрат, с полной прозрачностью загрузки. <strong>Чего не получают:</strong> гарантированной
+      доходности и вознаграждения за привлечение следующих инвесторов.</p>
+    </div>
+    <div class="card">
+      <h3>Сторона 3 · Клиенты</h3>
+      <p>Арендаторы мощностей: ИИ-стартапы, корпоративные ML-команды, интеграторы, научные группы,
+      реселлеры и облачные провайдеры, которым не хватает собственных мощностей.</p>
+      <p><strong>Здесь и живёт сетевая модель:</strong> многоуровневое агентское вознаграждение за
+      привлечение клиентов законно, потому что это продажа услуги. Именно сюда нужно направить
+      энергию, которую хотелось вложить в МЛМ-финансирование.</p>
+    </div>
+    <div class="card">
+      <h3>Центр · Оператор</h3>
+      <p>Владеет контейнерами, инженерией и платформой оркестрации. Зарабатывает на марже между
+      выручкой от клиентов и выплатами инвесторам и хостам.</p>
+      <p>Ключевая функция — <strong>загрузка</strong>. Модель показывает: утилизация ниже 65% убивает
+      проект при любой конфигурации железа и любом тарифе. Оператор продаёт не мегаватты, а
+      заполненность.</p>
+    </div>
+  </div>
+
+  <p>Три условия, при которых конструкция сходится экономически: масштаб от 5 МВт (до этого удельные
+  расходы съедают маржу), реализованная ставка от 450 ₽/GPU·час, утилизация от 80% с долей
+  долгосрочных контрактов take-or-pay не менее половины парка. При выполнении всех трёх
+  IRR выходит в диапазон 20–29%. При невыполнении любого из них проект сползает
+  к однозначной доходности.</p>
+</section>
+
+<section id="s9">
+  <span class="snum">РАЗДЕЛ 09</span>
+  <h2>Дорожная карта с точками проверки</h2>
+  <p>Каждая фаза заканчивается проверяемым условием. Если условие не выполнено — переход к
+  следующей фазе не делается. Это единственная защита от масштабирования убыточной единицы.</p>
+
+  <ol class="steps">
+    <li><div class="ph">ФАЗА 0<br>0–3 мес</div>
+      <div><h3>Юридический контур и якорный спрос</h3>
+      <p>Выбрать и зарегистрировать структуру привлечения капитала (на старте — прямое владение
+      оборудованием плюс договор на монетизацию). Получить 2–3 подписанных письма о намерениях от
+      якорных клиентов с указанием объёма и ставки. Подать заявку на резерв мощности в Хакасии или
+      Красноярском крае. Провести юридическую экспертизу договорной модели на соответствие
+      методологии ЦБ.<br><strong>Точка проверки:</strong> есть LOI на загрузку не менее 50% первой
+      очереди и согласованный резерв мощности.</p></div></li>
+    <li><div class="ph">ФАЗА 1<br>3–9 мес</div>
+      <div><h3>Пилот 0,5–1 МВт</h3>
+      <p>Один liquid-ready контейнер на площадке хоста. Закупка под подписанный контракт, не на склад.
+      Отработка платформы оркестрации, биллинга и SLA. Проверка реальной ставки и реальной
+      утилизации вместо модельных.<br><strong>Точка проверки:</strong> утилизация выше 60% два
+      квартала подряд и подтверждённая реализованная ставка не ниже 400 ₽/GPU·час.</p></div></li>
+    <li><div class="ph">ФАЗА 2<br>9–24 мес</div>
+      <div><h3>5 МВт и регуляторный статус</h3>
+      <p>Выход на масштаб, где удельные расходы уходят на плато. Включение в реестр ЦОД (минус 50%
+      налога на имущество до 31.12.2030). Заявка на включение в перечень приоритетных ЦОД для ИИ,
+      когда закон будет принят: льготный тариф, ускоренное техприсоединение, долгосрочные договоры
+      энергоснабжения, сетевая инфраструктура за счёт бюджета. Проработка ввоза через свободную
+      таможенную зону Магаданской ОЭЗ.<br><strong>Точка проверки:</strong> EBITDA-маржа выше 65% и
+      доля контрактов take-or-pay выше 50%.</p></div></li>
+    <li><div class="ph">ФАЗА 3<br>24–48 мес</div>
+      <div><h3>10–30 МВт через сеть площадок</h3>
+      <p>Тиражирование модуля на площадки предприятий-хостов. Переход на ЗПИФ для квалифицированных
+      инвесторов или ЦФА как на основной канал капитала. Развёртывание агентской сети по привлечению
+      клиентов.<br><strong>Точка проверки:</strong> каждая новая площадка выходит на утилизацию 70%
+      за два квартала — иначе тиражирование останавливается.</p></div></li>
+  </ol>
+</section>
+
+<section id="s10">
+  <span class="snum">РАЗДЕЛ 10</span>
+  <h2>Реестр рисков</h2>
+  <div class="tbl">
+  <table>
+    <caption><b>Риски по убыванию значимости</b>Оценка влияния — в процентных пунктах IRR там,
+    где риск поддаётся количественной оценке моделью.</caption>
+    <thead><tr><th style="width:26%">Риск</th><th style="width:12%">Уровень</th>
+      <th style="width:15%">Влияние</th><th>Как снижается</th></tr></thead>
+    <tbody>
+      <tr><td>МЛМ-конструкция привлечения инвесторов</td><td><span class="badge b-crit">Блокирующий</span></td>
+        <td>Проект целиком</td>
+        <td>Отказаться от многоуровневого вознаграждения за привлечение капитала. Перейти на прямое
+        владение оборудованием, ЗПИФ или ЦФА. Юридическая экспертиза до первого привлечения.</td></tr>
+      <tr><td>Схлопывание премии в ставке аренды</td><td><span class="badge b-crit">Высокий</span></td>
+        <td>до −10 п.п. IRR</td>
+        <td>Долгосрочные контракты с фиксацией ставки на 2–3 года, take-or-pay не менее 50% парка.
+        Ввод мощностей крупными игроками — 154 МВт и более — прямо давит на цену.</td></tr>
+      <tr><td>Цена и доступность железа</td><td><span class="badge b-crit">Высокий</span></td>
+        <td>размах 13,8 п.п. IRR</td>
+        <td>Диверсификация каналов поставки, свободная таможенная зона Магаданской ОЭЗ, закупка
+        поколения H100 вместо H200, покупка только под подписанный контракт.</td></tr>
+      <tr><td>Недобор утилизации</td><td><span class="badge b-crit">Высокий</span></td>
+        <td>до −8 п.п. IRR</td>
+        <td>Не разворачивать мощность без законтрактованного спроса. Якорный клиент до закупки.</td></tr>
+      <tr><td>Оплата сетевых услуг от 90% заявленной мощности</td><td><span class="badge b-warn">Высокий</span></td>
+        <td>−1…−3 п.п. IRR</td>
+        <td>Заявлять мощность поэтапно под фактический ввод. Отслеживать исход спора Минэнерго и
+        Минцифры. Добиваться льготного периода 3–5 лет для новых объектов.</td></tr>
+      <tr><td>Отказ в техприсоединении или его стоимость</td><td><span class="badge b-warn">Высокий</span></td>
+        <td>Сдвиг сроков 6–18 мес</td>
+        <td>Размещение на площадке хоста с готовой мощностью. Не заходить в Иркутскую область
+        и Московский регион.</td></tr>
+      <tr><td>Отказы GPU без вендорской гарантии</td><td><span class="badge b-warn">Средний</span></td>
+        <td>−3,2 п.п. IRR при 5%</td>
+        <td>Складской резерв 3–5% парка, договор с сервисным партнёром, входной контроль на
+        восстановленные карты.</td></tr>
+      <tr><td>Технологическое устаревание</td><td><span class="badge b-warn">Средний</span></td>
+        <td>Остаточная стоимость</td>
+        <td>Амортизация во второй группе (25–36 месяцев) ускоряет налоговый щит. Планировать
+        выбытие парка на 4-й год, а не на 6-й.</td></tr>
+      <tr><td>Конкуренция крупных российских облаков</td><td><span class="badge b-warn">Средний</span></td>
+        <td>Давление на ставку</td>
+        <td>Ниша: обучение и пакетная обработка на сибирской площадке, где гиперскейлер не готов
+        держать мощность. Не конкурировать в инференсе с низкой задержкой.</td></tr>
+      <tr><td>Валютный риск</td><td><span class="badge b-neut">Средний</span></td>
+        <td>CAPEX</td>
+        <td>CAPEX валютный, выручка рублёвая. Фиксация курса в контракте на поставку или
+        привязка части ставок к валюте.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="src">
+  <span class="snum">ИСТОЧНИКИ</span>
+  <h2>На чём построен расчёт</h2>
+  <p>Данные собраны в сентябре 2026 года из открытых источников. Курс ЦБ РФ на 19.09.2026 —
+  84,20 ₽ за доллар. Ссылки приведены в сопроводительном файле репозитория.</p>
+  <div class="src">
+  <ol>
+    <li>Рынок ЦОД РФ, цены стоек, дефицит — «Коммерсантъ», CNews, RB.ru, отраслевые обзоры, 2026</li>
+    <li>Рост потребления облачных GPU +507% — «Коммерсантъ», 2026</li>
+    <li>Рынок аренды GPU-серверов 17 → 34 млрд ₽ — отраслевые исследования, 2026</li>
+    <li>Обеспеченность компаний ИИ-мощностями (9%) — CISOCLUB, 2026</li>
+    <li>Мировые ставки аренды GPU — Thunder Compute, SemiAnalysis, Spheron, DataCenterKnowledge, 2026</li>
+    <li>Экспортный контроль США, Tier 3 — NVIDIA Form 10-K FY2026, GPUSmith, Fortune, 2026</li>
+    <li>Штрафы BIS $420 млн — Fortune, 2026</li>
+    <li>Цены на GPU в РФ — прайсы российских поставщиков (ServerICT, ServerFlow, ServerMall), 2026</li>
+    <li>Ставки аренды GPU в РФ — Intelion Cloud, CloudCompute, Cloud.ru, 2026</li>
+    <li>Реестр ЦОД: 244-ФЗ, ПП № 1932 от 28.11.2025, запуск 01.03.2026</li>
+    <li>Законопроект об ИИ, приоритетные ЦОД и энергозоны — «Коммерсантъ», CNews, regulation.gov.ru, 2026</li>
+    <li>Магаданская ОЭЗ: 157-ФЗ от 25.05.2026; Закон Магаданской обл. № 3107-ОЗ от 19.06.2026</li>
+    <li>Тарифы на электроэнергию по регионам — региональные службы по тарифам, ФАС, 2026</li>
+    <li>Стоимость техприсоединения по регионам — BigpowerNews, EPRussia, 2026</li>
+    <li>Энергодефицит ОЭС Сибири, СиПР 2026–2031 — АО «СО ЕЭС», 2026</li>
+    <li>Запрет майнинга: ПП № 1869 от 23.12.2024, действует до 15.03.2031</li>
+    <li>Оплата сетевых услуг от 90% мощности — «Коммерсантъ», Элек.ру, АБН, 2026</li>
+    <li>Плотность стоек 130 кВт и выше, жидкостное охлаждение — IXcellerate, отраслевые обзоры, 2026</li>
+    <li>CAPEX модульного ЦОД 600–900 млн ₽/МВт — Habr/RUVDS, ОБИТ, TAdviser, 2026</li>
+    <li>Ст. 172.2 УК РФ; методология ЦБ по признакам пирамид; реестр ЦБ, cbr.ru</li>
+    <li>259-ФЗ от 02.08.2019 (инвестплатформы); 259-ФЗ от 31.07.2020 (ЦФА); 156-ФЗ (ПИФ); 335-ФЗ (инвесттоварищество)</li>
+    <li>НДС 22% и налог на прибыль 25% с 01.01.2026; амортизационная группа серверов — НК РФ, ПП № 1 от 01.01.2002</li>
+    <li>Звонок Д. Трампа Дж. Хуангу на All-In Summit 14.09.2026 — CNBC, Axios, TechCrunch, NBC News</li>
+  </ol>
+  </div>
+
+  <div class="foot">
+    <p>Документ подготовлен как аналитическая записка для принятия инвестиционного решения и не
+    является инвестиционной рекомендацией, офертой или юридическим заключением. Все расчёты
+    выполнены на допущениях, приведённых в сопроводительной финансовой модели, и чувствительны к
+    их изменению. Перед привлечением средств третьих лиц структура сделки должна быть проверена
+    практикующим юристом по финансовому праву.</p>
+  </div>
+</section>
+
+</div>
