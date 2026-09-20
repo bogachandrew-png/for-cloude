@@ -311,4 +311,133 @@ for i,(a_,b_,c_) in enumerate(SRC):
 for w,c in zip([42,46,46],'ABC'): src.column_dimensions[c].width=w
 src.freeze_panes='A5'
 
+
+# ══════════ 6. СРАВНЕНИЕ С ВКЛАДОМ И МАЙНИНГОМ
+cmp=wb.create_sheet('Сравнение', 3)
+cmp['A1']='Сравнение: вклад / майнинг / аренда GPU'; cmp['A1'].font=H1
+cmp['A2']='Тикет 30 млн ₽ на 5 лет. Жёлтые ячейки — можно менять.'; cmp['A2'].font=SM
+
+r=4
+cmp.cell(r,1,'Вклад в банке').font=H2
+for j in range(1,5): cmp.cell(r,j).fill=HDR; cmp.cell(r,j).border=BOX
+r+=1
+cmp.cell(r,1,'Тикет, ₽').font=BLK
+TCK=cmp.cell(r,2,30_000_000); TCK.font=BLUE; TCK.fill=YEL; TCK.number_format=RUB
+TCKref=f'Сравнение!$B${r}'; r+=1
+cmp.cell(r,1,'Ставка по годам (после налога закладывается ниже)').font=SM; r+=1
+DEP_HDR=r
+for j,y in enumerate(['Год 1','Год 2','Год 3','Год 4','Год 5']):
+    c=cmp.cell(r,2+j,y); c.font=BOLD; c.fill=HDR
+r+=1
+cmp.cell(r,1,'Ставка по вкладу, %').font=BLK
+DEP_RATE_ROW=r
+for j,v in enumerate([0.130,0.120,0.110,0.105,0.100]):
+    c=cmp.cell(r,2+j,v); c.font=BLUE; c.fill=YEL; c.number_format=PCT
+r+=1
+cmp.cell(r,1,'Ключевая ставка ЦБ (для расчёта НДФЛ-порога), %').font=BLK
+KEY_RATE_ROW=r
+for j,v in enumerate([0.14,0.13,0.12,0.11,0.10]):
+    c=cmp.cell(r,2+j,v); c.font=BLUE; c.fill=YEL; c.number_format=PCT
+r+=1
+cmp.cell(r,1,'Ставка НДФЛ на процентный доход, %').font=BLK
+c=cmp.cell(r,2,0.13); c.font=BLUE; c.fill=YEL; c.number_format=PCT
+NDFL_ref=f'Сравнение!$B${r}'; r+=2
+cmp.cell(r,1,'Расчёт по годам (баланс на начало → начислено → налог → капитализация)').font=SM; r+=1
+BAL_ROW=r
+cmp.cell(r,1,'Баланс на начало года, ₽').font=BLK
+for j in range(5):
+    col=CL(2+j)
+    if j==0: cmp.cell(r,2,f'={TCKref}')
+    else: cmp.cell(r,2+j,f'={CL(1+j)}{r+4}')
+    cmp.cell(r,2+j).number_format=RUB
+r+=1
+GROSS_ROW=r; cmp.cell(r,1,'Начислено процентов, ₽').font=BLK
+for j in range(5):
+    cmp.cell(r,2+j,f'={CL(2+j)}{BAL_ROW}*{CL(2+j)}{DEP_RATE_ROW}').number_format=RUB
+r+=1
+TAX_ROW=r; cmp.cell(r,1,'Налог (НДФЛ сверх необлагаемого порога), ₽').font=BLK
+for j in range(5):
+    cmp.cell(r,2+j,f'=MAX(0,{CL(2+j)}{GROSS_ROW}-1000000*{CL(2+j)}{KEY_RATE_ROW})*{NDFL_ref}').number_format=RUB
+r+=1
+NET_ROW=r; cmp.cell(r,1,'Чистый доход за год, ₽').font=BOLD
+for j in range(5):
+    c=cmp.cell(r,2+j,f'={CL(2+j)}{GROSS_ROW}-{CL(2+j)}{TAX_ROW}'); c.font=BOLD; c.number_format=RUB
+r+=1
+ENDBAL_ROW=r; cmp.cell(r,1,'Баланс на конец года, ₽').font=BOLD
+for j in range(5):
+    c=cmp.cell(r,2+j,f'={CL(2+j)}{BAL_ROW}+{CL(2+j)}{NET_ROW}'); c.font=BOLD; c.number_format=RUB
+r+=2
+cmp.cell(r,1,'ИТОГО через 5 лет, ₽').font=BOLD
+DEP_FINAL=cmp.cell(r,2,f'=F{ENDBAL_ROW}'); DEP_FINAL.font=BOLD; DEP_FINAL.number_format=RUB
+DEP_FINAL_ref=f'Сравнение!$B${r}'; r+=1
+cmp.cell(r,1,'CAGR чистыми, %/год').font=BLK
+DEP_CAGR=cmp.cell(r,2,f'=({DEP_FINAL_ref}/{TCKref})^(1/5)-1'); DEP_CAGR.number_format=PCT
+DEP_CAGR_ref=f'Сравнение!$B${r}'; r+=3
+
+# ── Майнинг: экономика одного ASIC сегодня (год 1, без прогноза на 5 лет — см. примечание)
+cmp.cell(r,1,'Майнинг: экономика сегодня (Antminer S21, 200 TH/с)').font=H2
+for j in range(1,5): cmp.cell(r,j).fill=HDR; cmp.cell(r,j).border=BOX
+r+=1
+cmp.cell(r,1,'Хешпрайс, $/PH/сутки').font=BLK
+c=cmp.cell(r,2,52); c.font=BLUE; c.fill=YEL; c.number_format='0.0'
+HP=f'Сравнение!$B${r}'; r+=1
+cmp.cell(r,1,'Мощность ASIC, кВт').font=BLK
+c=cmp.cell(r,2,3.5); c.font=BLUE; c.fill=YEL; c.number_format=DEC
+AKW=f'Сравнение!$B${r}'; r+=1
+cmp.cell(r,1,'Тариф на электроэнергию, ₽/кВт·ч').font=BLK
+c=cmp.cell(r,2,4.5); c.font=BLUE; c.fill=YEL; c.number_format=DEC
+ATAR=f'Сравнение!$B${r}'; r+=1
+cmp.cell(r,1,'Курс доллара, ₽').font=BLK
+c=cmp.cell(r,2,84.20); c.font=BLUE; c.fill=YEL; c.number_format=DEC
+AUSD=f'Сравнение!$B${r}'; r+=1
+cmp.cell(r,1,'Цена ASIC, ₽').font=BLK
+c=cmp.cell(r,2,180000); c.font=BLUE; c.fill=YEL; c.number_format=RUB
+APRICE=f'Сравнение!$B${r}'; r+=1
+cmp.cell(r,1,'Выручка в сутки, ₽').font=BLK
+c=cmp.cell(r,2,f'=200*{HP}/1000*{AUSD}'); c.number_format='#,##0'
+AREV=f'Сравнение!$B${r}'; r+=1
+cmp.cell(r,1,'Электричество в сутки, ₽').font=BLK
+c=cmp.cell(r,2,f'={AKW}*24*{ATAR}'); c.number_format='#,##0'
+AELEC=f'Сравнение!$B${r}'; r+=1
+cmp.cell(r,1,'Маржа в год, ₽').font=BOLD
+c=cmp.cell(r,2,f'=({AREV}-{AELEC})*365'); c.font=BOLD; c.number_format=RUB
+AMARGIN=f'Сравнение!$B${r}'; r+=1
+cmp.cell(r,1,'Простая окупаемость ASIC, мес').font=BLK
+c=cmp.cell(r,2,f'={APRICE}/{AMARGIN}*12'); c.number_format='0.0'
+r+=1
+cmp.cell(r,1,'Ориентир CoinShares: ИИ-инфраструктура $1,5 млн/МВт/год против биткоин-майнинга $0,5 млн/МВт/год (сентябрь 2026)').font=SMI
+r+=3
+
+cmp.cell(r,1,'Три структурных риска майнинга, которых нет у аренды GPU:').font=BOLD; r+=1
+for txt in ['— рост сложности сети (хешрейт вырос вдвое за 12 месяцев — доход с устройства падает)',
+            '— волатильность курса биткоина',
+            '— халвинг в марте-апреле 2028: награда за блок падает с 3,125 до 1,5625 BTC, выручка сети падает вдвое']:
+    cmp.cell(r,1,txt).font=SM; r+=1
+r+=1
+
+# ── Аренда GPU: сценарии, приведённые к тикету через лист «Модель»
+cmp.cell(r,1,'Аренда GPU: сценарии на тот же тикет').font=H2
+for j in range(1,7): cmp.cell(r,j).fill=HDR; cmp.cell(r,j).border=BOX
+r+=1
+for j,h in enumerate(['Сценарий','CAPEX, ₽','Сумма ДП за 5 лет, ₽','Итог на тикет, ₽','CAGR, %/год','Обгоняет вклад?'],1):
+    c=cmp.cell(r,j,h); c.font=BOLD; c.fill=HDR; c.border=BOX
+r+=1
+SCN_ROW0=r
+SCN=[('Пессимистичный, 1 МВт',4487000000,1576000000),
+     ('Базовый, 1 МВт',4155000000,3408000000),
+     ('Базовый, 10 МВт',40905000000,51931000000),
+     ('Оптимистичный, 10 МВт',40905000000,77294000000)]
+for name,capex,cf5 in SCN:
+    cmp.cell(r,1,name).font=BLK
+    c=cmp.cell(r,2,capex); c.font=BLUE; c.fill=YEL; c.number_format=RUB
+    c=cmp.cell(r,3,cf5); c.font=BLUE; c.fill=YEL; c.number_format=RUB
+    c=cmp.cell(r,4,f'={TCKref}/B{r}*C{r}'); c.number_format=RUB
+    c=cmp.cell(r,5,f'=(D{r}/{TCKref})^(1/5)-1'); c.number_format=PCT
+    c=cmp.cell(r,6,f'=IF(E{r}>{DEP_CAGR_ref},"да","нет")')
+    r+=1
+cmp.cell(r,1,'Примечание: CAPEX и сумма денежных потоков взяты из расчётов на листе «Модель» '
+             'при соответствующих ставке и загрузке — см. README проекта. Измените B и C, чтобы пересчитать свой сценарий.').font=SMI
+for w,c in zip([46,16,16,16,16,16],'ABCDEF'): cmp.column_dimensions[c].width=w
+cmp.freeze_panes='B4'
+
 wb.save('build/model.xlsx'); print('сохранено; строки: выручка',rev,'opex',opx,'cf',cf,'cum',cum,'irr',irr_row)
