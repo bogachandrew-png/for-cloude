@@ -4,6 +4,32 @@ svg = json.load(open('svg.json'))
 style = open('style_block.html', encoding='utf-8').read()
 style = style.replace('<title>Контейнерные ИИ-ЦОД в России</title>', '<title>ИИ-ЦОД против вклада и майнинга</title>')
 
+PRINT_CSS = """
+@media print {
+  nav.toc, .toc { display: none !important; }
+  header.top { margin-inline: 0; padding-inline: 0; padding-top: 4pt; border-bottom: 1pt solid var(--hair-2); }
+  body, .wrap { background: #ffffff !important; }
+  .wrap { max-width: 100%; padding-inline: 0; }
+  section { margin-top: 18pt; }
+  h2 { break-after: avoid-page; }
+  .snum { break-after: avoid-page; }
+  h1 { font-size: 22pt; }
+  h2 { font-size: 15pt; }
+  .lede { font-size: 11pt; }
+  figure, .tbl, .verdict, .flag, .kpis, .grid2, .steps li { page-break-inside: avoid; break-inside: avoid; }
+  .card, .kpi { box-shadow: none !important; }
+  a { color: inherit !important; text-decoration: none !important; }
+  svg { max-width: 100% !important; }
+  .badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .h-n1,.h-n2,.h-n3,.h-p1,.h-p2,.h-p3,.h-p4,.hm .cell,
+  .b-crit,.b-warn,.b-good,.b-neut,
+  .kpi,.card,.verdict,.flag,thead th { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  .foot-print { display: block !important; }
+}
+.foot-print { display: none; margin-top: 40pt; padding-top: 12pt; border-top: 1pt solid var(--hair); font-size: 9pt; color: var(--muted); }
+"""
+style = style.replace('</style>', PRINT_CSS + '\n</style>')
+
 # ─────────── тепловая карта IRR (переиспользуем расчёт)
 prices=[250,300,350,400,450,500,550]; utils=[55,65,75,85]
 heat=[[-10.2,-6.4,-2.8,0.7],[-5.9,-1.6,2.6,6.5],[-1.8,3.1,7.5,11.4],
@@ -48,12 +74,13 @@ BODY = f'''
     <li><a href="#s1">Как это работает</a></li>
     <li><a href="#s2">Спрос</a></li>
     <li><a href="#s3">Экономика</a></li>
-    <li><a href="#s4">Регион</a></li>
-    <li><a href="#s5">Льготы</a></li>
-    <li><a href="#s6">Оборудование</a></li>
-    <li><a href="#s7">Деньги от инвесторов</a></li>
-    <li><a href="#s8">План</a></li>
-    <li><a href="#s9">Риски</a></li>
+    <li><a href="#s4">Площадки партнёров</a></li>
+    <li><a href="#s5">Регион</a></li>
+    <li><a href="#s6">Льготы</a></li>
+    <li><a href="#s7">Оборудование</a></li>
+    <li><a href="#s8">Деньги от инвесторов</a></li>
+    <li><a href="#s9">План</a></li>
+    <li><a href="#s10">Риски</a></li>
   </ol>
 </nav>
 
@@ -181,6 +208,64 @@ BODY = f'''
 
 <section id="s4">
   <span class="snum">04</span>
+  <h2>Если у партнёра уже есть площадка и оптика</h2>
+  <p>Идея в вопросе верна, и вот расчёт. В своей стройке 80% CAPEX — это GPU, а не здание
+  (раздел 03). Значит, экономия на площадке никогда не перевернёт всю экономику в одиночку — но
+  на масштабе она даёт заметную и вполне реальную прибавку, а если оптика ещё и открывает доступ
+  к более дорогому сегменту клиентов (не только обучение, но и инференс), эффект складывается
+  с ростом ставки.</p>
+
+  <div class="grid2">
+    <div class="card"><h3>Что даёт готовая мощность</h3>
+      <p>Не нужно строить здание и охлаждение с нуля (750 → ~220 тыс ₽/кВт) и не нужно платить
+      за техприсоединение (обычно 25 млн ₽ и больше на площадку). На 10 МВт это снимает
+      <strong>≈13% CAPEX — 5,4 млрд ₽</strong> из 40,9 млрд.</p></div>
+    <div class="card"><h3>Что даёт готовая оптика</h3>
+      <p>В разделе 05 сказано: сибирская площадка — это 40–60 мс до Москвы, поэтому такие
+      площадки годятся только под обучение, не под инференс. Если у партнёра уже проложен
+      магистральный канал до города или узла связи, это снимает ограничение — можно продавать
+      не только дешёвое обучение, но и дорогой инференс.</p></div>
+  </div>
+
+  <figure>
+    <div class="f-head">
+      <h3>30 млн ₽ через 5 лет — площадка 10 МВт</h3>
+      <div class="sub">Пунктир — банковский вклад (48,0 млн ₽)</div>
+    </div>
+    <div class="svgbox">{svg['partner']}</div>
+    <figcaption><b>Готовая площадка сама по себе не переворачивает экономику</b> — с 350 ₽/час
+    итог растёт с 38,1 до 41,9 млн ₽ (CAGR с 4,9% до 6,9%), это ещё ниже вклада. <b>Но она снижает
+    порог входа</b>: чтобы обогнать вклад, нужна ставка от 420 ₽/час вместо 470–520 — то есть
+    гораздо ближе к сегодняшней рыночной цене. А если оптика действительно даёт доступ к ставке
+    450 ₽/час (нижняя граница инференс-сегмента), итог — 54,5 млн ₽, CAGR 12,7% — выше вклада.</figcaption>
+  </figure>
+
+  <div class="tbl">
+  <table>
+    <caption><b>Площадка 10 МВт: своя стройка против готовой партнёрской</b></caption>
+    <thead><tr><th>Вариант</th><th class="num">CAPEX</th><th class="num">IRR</th><th class="num">Итог на 30 млн ₽</th></tr></thead>
+    <tbody>
+      <tr><td>Своя стройка, 350 ₽/час</td><td class="num">40,9 млрд ₽</td><td class="num">7,8%</td><td class="num">38,1 млн ₽</td></tr>
+      <tr><td>Партнёр (мощность+оптика), 350 ₽/час</td><td class="num">35,5 млрд ₽</td><td class="num">11,6%</td><td class="num">41,9 млн ₽</td></tr>
+      <tr><td><strong>Партнёр, ставка 450 ₽/час (доступ к инференсу)</strong></td><td class="num">35,5 млрд ₽</td><td class="num"><strong>23,0%</strong></td><td class="num"><strong>54,5 млн ₽</strong></td></tr>
+      <tr><td>Партнёр, ставка 500 ₽/час (премиум, долгий контракт)</td><td class="num">35,5 млрд ₽</td><td class="num">30,2%</td><td class="num">62,8 млн ₽</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="flag warn">
+    <h4><span class="badge b-warn">Честно об допущении</span></h4>
+    <p>Цифра 220 тыс ₽/кВт (вместо 750 тыс ₽ на своей стройке) — не рыночная котировка, а наша
+    оценка: это цена начинки контейнера (охлаждение, электрика, монтаж) без здания и без
+    техприсоединения, которые в этом сценарии уже есть у партнёра. Чем ближе площадка партнёра
+    к готовому виду (силовой ввод, место под контейнер, минимальная стройка), тем ближе к этой
+    цифре. Точную оценку даст только выезд на конкретный объект — до этого считайте диапазон
+    350–380 ₽/час как порог, ниже которого партнёрская площадка не спасает, а не как гарантию.</p>
+  </div>
+</section>
+
+<section id="s5">
+  <span class="snum">05</span>
   <h2>Где строить</h2>
   <p>Самый дешёвый тариф — не главный критерий: он даёт максимум 1,3 пункта доходности. Главное —
   свободная мощность и быстрое подключение.</p>
@@ -203,8 +288,8 @@ BODY = f'''
   </div>
 </section>
 
-<section id="s5">
-  <span class="snum">05</span>
+<section id="s6">
+  <span class="snum">06</span>
   <h2>Льготы уже есть</h2>
   <ul>
     <li><strong>Реестр ЦОД</strong> (с 1 марта 2026) — минус 50% налога на имущество до конца 2030 года.</li>
@@ -216,8 +301,8 @@ BODY = f'''
   </ul>
 </section>
 
-<section id="s6">
-  <span class="snum">06</span>
+<section id="s7">
+  <span class="snum">07</span>
   <h2>Закупка оборудования</h2>
   <p>Прямых поставок NVIDIA в Россию нет — США внесли Россию в список стран с полным запретом на
   экспорт топовых ускорителей. Оборудование идёт параллельным импортом, с наценкой 75–90% к мировой
@@ -227,8 +312,8 @@ BODY = f'''
   теряет в цене около четверти стоимости за год.</p>
 </section>
 
-<section id="s7">
-  <span class="snum">07</span>
+<section id="s8">
+  <span class="snum">08</span>
   <h2>Как оформить деньги от инвесторов</h2>
   <div class="tbl">
   <table>
@@ -250,8 +335,8 @@ BODY = f'''
   делает схему законной.</p>
 </section>
 
-<section id="s8">
-  <span class="snum">08</span>
+<section id="s9">
+  <span class="snum">09</span>
   <h2>План</h2>
   <ol class="steps">
     <li><div class="ph">0–3 мес</div><div><h3>Первые контракты</h3>
@@ -266,8 +351,8 @@ BODY = f'''
   </ol>
 </section>
 
-<section id="s9">
-  <span class="snum">09</span>
+<section id="s10">
+  <span class="snum">10</span>
   <h2>Что может пойти не так</h2>
   <div class="tbl">
   <table>
@@ -287,6 +372,11 @@ BODY = f'''
   </table>
   </div>
 </section>
+
+<div class="foot-print">
+  Контейнерные ИИ-ЦОД в России — расчёт для инвесторов · 20 сентября 2026 · курс 84,20 ₽/$ ·
+  документ подготовлен на основе открытых источников, сентябрь 2026
+</div>
 
 </div>
 '''
